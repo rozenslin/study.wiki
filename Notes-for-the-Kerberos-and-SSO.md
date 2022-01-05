@@ -27,14 +27,14 @@
 ## Authentication and Ticketing service granting
 * AS_REQ: client sends user/passwd to KDC-AS to do auth and require ticket service
 ``` shell
-MKuser = user's master key (password)
-AS_REQ = {client/user principal, TGS principal} + {auth data encrypted by MKuser}
+  MKuser = user's master key (password)
+  AS_REQ = {client/user principal, TGS principal} + {auth data encrypted by MKuser}
 ``` 
 * AS_REP: KDC decrypts the *AS_REQ* by its stored user's master key, if correct, it will create a logon session key encrypted with user's masterkey, and a TGT encrypted with KDC master key, wrapped into *AS_REP* sent to client
 ``` shell
-SKTGS = logon session key from TGS
-KTGS = the secret key of TGS itself
-TGT = {client principal , service princ = krbtgt/REALM@REALM , ..., SKTGS}
-AS_REP = {service princ, ..., SKTGS}{encrypted by MKuser} + {TGT}KTGS
+  SKTGS = logon session key from TGS
+  KTGS = the secret key of TGS itself
+  TGT = {client principal , service princ = krbtgt/REALM@REALM , ..., SKTGS}
+  AS_REP = {service princ, ..., SKTGS}{encrypted by MKuser} + {TGT}KTGS
 ```
 * Security Note: **at such step, client and KDC have validated with each other, and both share with a session key for subsequent steps, it means, either side cannot be faked, and the traffic will be encrypted by key shared by only them, so cannot be sniffed**
