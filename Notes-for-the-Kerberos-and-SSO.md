@@ -34,4 +34,4 @@ KTGS = the secret key of TGS itself
 TGT = {client principal , service princ = krbtgt/REALM@REALM , ..., SKTGS}
 AS_REP = {service princ, ..., SKTGS}{encrypted by MKuser} + {TGT}KTGS
 ```
-* *Note at such step, client and KDC has validated with each other, and both share with a session key for subsequent steps, it means, either side cannot be faked, and the traffic will be encrypted by key shared by only them, so cannot be sniffed*
+* Security Note: **at such step, client and KDC has validated with each other, and both share with a session key for subsequent steps, it means, either side cannot be faked, and the traffic will be encrypted by key shared by only them, so cannot be sniffed**
