@@ -39,3 +39,12 @@
   AS_REP = {service princ, ..., SKTGS}(MKuser) + {TGT}(KTGS)
 ```
 * Security Note: **at such step, client and KDC have validated with each other, and both share with a session key for subsequent steps, it means, either side cannot be faked, and the traffic will be encrypted by key shared by only them, so cannot be sniffed**
+## Requiring the TGS 
+* TGS_REQ: when got AS_REP, client will decrypt and get SKTGS, and also the encrypted TGT, then it will require TGS from KDC, composed by the authenticator data (client info + ts, encrypted by SKTGS) plus the got encrypted TGT
+``` shell
+  Authenticator = {client princ, Timestamp }(SKTGS)
+  TGS_REQ = {service/app princ, ..., Authenticator} + {TGT}(KTGS)
+```
+* TGS_REP: KDC-TGS will decrypt to get the TGT thru its KTGS, from TGT it found the SKTGS, which is used to decrypt the Authenticator part, when ok, it will verify the details of client/service princ as well as timestamps, when all ok, it will reply with a TGS_REP
+TGS_REP: create a service session key, encrypt and send to client
+TGS_REP = (service session key, encrypted by logon session key) + (KeyS = service session key and authData encrypted by server's master key)
