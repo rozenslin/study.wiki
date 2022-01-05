@@ -46,7 +46,7 @@
   TGS_REQ = {service/app princ, ..., Authenticator} + {TGT}(KTGS)
 ```
 * TGS_REP: KDC-TGS will decrypt to get the TGT thru its KTGS, from TGT it found the SKTGS, which is used to decrypt the Authenticator part, when ok, it will verify the details of client/service princ as well as timestamps, when all ok, it will reply with a TGS_REP.
-* _Secure Note:_ ** Now, the KDC confirms the client is valid holding the authentic TGT issued by it prev., also knowing the target service is valid one, also the reason of extra TGS_REP instead of AS_REP requiring app service directly is: this will avoid the direct connection or secret exchange btwn client and service, let the KDC do the early work for better isolation**
+* _Secure Note:_ **Now, the KDC confirms the client is valid holding the authentic TGT issued by it prev., also knowing the target service is valid one, also the reason of extra TGS_REP instead of AS_REP requiring app service directly is: this will avoid the direct connection or secret exchange btwn client and service, let the KDC do the early work for better isolation**
 * TGS_REP: KDC will gen a new service session key, as SKS, also a service ticket, as TS, such TS encrypted with service/server's secret (MKService), wrapped into a TGS_REP to client
 ``` shell
   SKS = {session key for target service}
