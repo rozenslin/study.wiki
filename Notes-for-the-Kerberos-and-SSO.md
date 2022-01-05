@@ -55,4 +55,4 @@
   TGS_REP = {service princ, ..., SKS}(SKTGS) + {TS }(MKservice)
 ```
 * Upon this, the client will decrypt with SKTGS to get the SKS, it also got the un-decrypted {TS}(MKService)
-* _Secure Note_: ** Now the client finally got the encrypted service secrets, such data can be used later for client and service to validate each other and finally start the service **
+* _Secure Note_: **Now the client finally got the encrypted service secrets, such data can be used later for client and service to validate each other and finally start the service**
