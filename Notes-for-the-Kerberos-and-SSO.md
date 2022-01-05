@@ -1,4 +1,5 @@
-# Kerberos is a network authentication protocol, designed to for the strong client-server authentication by secret key crypto over the insecure network.
+# Kerberos is a network authentication protocol
+# It is designed for the strong client-server authentication by secret key crypto over the insecure network.
 * It basically assumes to work reliably upon: network is not safe, can be sniffed, participants are not trustable, can be faked.
 * It has a authClient + authServer + authCenter structure (3 heads)
 * The auth carriers are called 'tickets' 
