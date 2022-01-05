@@ -1,5 +1,5 @@
-# Kerberos is a network authentication protocol
-* It is designed for the strong client-server authentication by secret key crypto over the insecure network.
+# What is Kerberos 
+* It is is a network authentication protocol designed for the strong client-server authentication by secret key crypto over the insecure network.
 * Its working scenario is:
 * * The client on behalf on the user requires the service from the server or application, such as, ssh clients connects to sshd to do login service for the user
 * * Assuming the network is not safe, which can be sniffed, means the traffic must be encrypted, and must be checked for integrity
@@ -69,5 +69,8 @@
   AP_REP = {session data like timestamp from Authenticator}(SKS)
 ```
 * Final: Then client will decrypt with SKS and check the session data, if matches, means service validated, all finally starts...
-# SSO: single-sign-on, handy feature for login-jump
-* Scenario, when user login into Linux thru ssh, user needs to go thru tedious authentication, now if he needs to jump into another machine thru ssh, SSO will do the no-passwd auth login for him on and on...
+# What is SSO
+* single-sign-on is handy feature for login-jump
+* A Scenario: 
+* * when user login into Linux thru ssh, user needs to go thru tedious authentication
+* * now if he needs to jump into another machine thru ssh, SSO will do the no-passwd auth login for him on and on, instead of doing auth by himself again and again.
