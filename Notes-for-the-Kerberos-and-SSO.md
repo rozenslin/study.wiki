@@ -1,6 +1,9 @@
 # Kerberos is a network authentication protocol
 * It is designed for the strong client-server authentication by secret key crypto over the insecure network.
-* It basically assumes to work reliably upon: network is not safe, can be sniffed, participants are not trustable, can be faked.
+* Its working scenario is:
+* * The client on behalf on the user requires the service from the server or application, such as, ssh clients connects to sshd to do login service for the user
+* * Assuming the network is not safe, which can be sniffed, means the traffic must be encrypted
+* * Also the participants, either client or server, are not trustable, they can be faked, means they have to be mutually validated.
 * It has a authClient + authServer + authCenter structure (3 heads)
 * The auth carriers are called 'tickets' 
 * All data is encrypted and it's mutual auth, so no single side can know secret of other's. This will avoid the eavesdropping, etc.
@@ -34,4 +37,4 @@ KTGS = the secret key of TGS itself
 TGT = {client principal , service princ = krbtgt/REALM@REALM , ..., SKTGS}
 AS_REP = {service princ, ..., SKTGS}{encrypted by MKuser} + {TGT}KTGS
 ```
-* Security Note: **at such step, client and KDC has validated with each other, and both share with a session key for subsequent steps, it means, either side cannot be faked, and the traffic will be encrypted by key shared by only them, so cannot be sniffed**
+* Security Note: **at such step, client and KDC have validated with each other, and both share with a session key for subsequent steps, it means, either side cannot be faked, and the traffic will be encrypted by key shared by only them, so cannot be sniffed**
