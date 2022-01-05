@@ -16,6 +16,7 @@
 # Kerberos working process
 ## Authentication and Ticketing service granting
 * AS_REQ: client sends user/passwd to KDC-AS (Auth service) to do auth and require ticket service
+
 ` AS_REQ = (This is UserX, require TGS) + (preauth data encrypted by user's master key)` 
 * AS_REP: KDC decrypt the request msg by user's master key, if correct, it will create a logon session key, a TGT, then encrypt and send them to client
 * AS_REP =
