@@ -67,4 +67,5 @@
 * AP_REP: now if client AP_REQ has not set mutual auth required, the service will start, but if set, it will send AP_REP for client to auth:
 ``` shell
   AP_REP = {session data like timestamp from Authenticator}(SKS)
+```
 * Final: Then client will decrypt with SKS and check the session data, if matches, means service validated, all finally starts...
