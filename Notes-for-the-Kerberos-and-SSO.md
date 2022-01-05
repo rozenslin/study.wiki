@@ -64,3 +64,7 @@
 ```
 * AP_REP: upon this, service/application first decrypt with its MKService to get TS, which contains SKS, which will be used to decrypt the authenticator to validate the client and request
 * _Secure Note_: **Now service ensures that the client is valid, and has been authenticated by KDC, also the KDC is valid, plus the data is integral, since the info from authenticator (data known to KDC and client, including princ, timestamp, etc) must match the info from TS (data known only by KDC and service), so service can trust both client and KDC now and go on**
+* AP_REP: now if client AP_REQ has not set mutual auth required, the service will start, but if set, it will send AP_REP for client to auth:
+``` shell
+  AP_REP = {session data like timestamp from Authenticator}(SKS)
+* Final: Then client will decrypt with SKS and check the session data, if matches, means service validated, all finally starts...
