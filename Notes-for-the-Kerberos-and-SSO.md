@@ -38,13 +38,21 @@
   TGT = {client principal , service princ = krbtgt/REALM@REALM , ..., SKTGS}
   AS_REP = {service princ, ..., SKTGS}(MKuser) + {TGT}(KTGS)
 ```
-* Security Note: **at such step, client and KDC have validated with each other, and both share with a session key for subsequent steps, it means, either side cannot be faked, and the traffic will be encrypted by key shared by only them, so cannot be sniffed**
+* _Security Note:_ **at such step, client and KDC have validated with each other, and both share with a session key for subsequent steps, it means, either side cannot be faked, and the traffic will be encrypted by key shared by only them, so cannot be sniffed**
 ## Requiring the TGS 
 * TGS_REQ: when got AS_REP, client will decrypt and get SKTGS, and also the encrypted TGT, then it will require TGS from KDC, composed by the authenticator data (client info + ts, encrypted by SKTGS) plus the got encrypted TGT
 ``` shell
   Authenticator = {client princ, Timestamp }(SKTGS)
   TGS_REQ = {service/app princ, ..., Authenticator} + {TGT}(KTGS)
 ```
-* TGS_REP: KDC-TGS will decrypt to get the TGT thru its KTGS, from TGT it found the SKTGS, which is used to decrypt the Authenticator part, when ok, it will verify the details of client/service princ as well as timestamps, when all ok, it will reply with a TGS_REP
-TGS_REP: create a service session key, encrypt and send to client
-TGS_REP = (service session key, encrypted by logon session key) + (KeyS = service session key and authData encrypted by server's master key)
+* TGS_REP: KDC-TGS will decrypt to get the TGT thru its KTGS, from TGT it found the SKTGS, which is used to decrypt the Authenticator part, when ok, it will verify the details of client/service princ as well as timestamps, when all ok, it will reply with a TGS_REP.
+* _Secure Note:_ ** Now, the KDC confirms the client is valid holding the authentic TGT issued by it prev., also knowing the target service is valid one, also the reason of extra TGS_REP instead of AS_REP requiring app service directly is: this will avoid the direct connection or secret exchange btwn client and service, let the KDC do the early work for better isolation**
+* TGS_REP: KDC will gen a new service session key, as SKS, also a service ticket, as TS, such TS encrypted with service/server's secret (MKService), wrapped into a TGS_REP to client
+``` shell
+  SKS = {session key for target service}
+  TS = {client princ, service princ, session info, SKS}
+  MKService = {service master key}
+  TGS_REP = {service princ, ..., SKS}(SKTGS) + {TS }(MKservice)
+```
+* Upon this, the client will decrypt with SKTGS to get the SKS, it also got the un-decrypted {TS}(MKService)
+* _Secure Note_: ** Now the client finally got the encrypted service secrets, such data can be used later for client and service to validate each other and finally start the service **
