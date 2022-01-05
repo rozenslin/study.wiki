@@ -13,7 +13,9 @@
 * Principal: involved participants, such as client/service, etc.
 * KDC: third party which is trusted by both client and server to do the auth and ticketing work.
 > TGS: ticket granting service offered by KDC.
+
 > TGT: ticket granting ticket by KDC
+
 > AS: auth service by KDC
 * Master Key: the secure key generated from the passwd of the principle (user, client, server), kept by both principle and KDC
 * Session key: the key granted by KDC for client to start service session from server or from TGS.
