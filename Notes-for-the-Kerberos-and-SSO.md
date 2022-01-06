@@ -77,6 +77,8 @@
 ## The SSO in OpenSSH thru GSSAPI/Kerberos
 * GSSAPI (Generic Security Services API) is a protocol for applications to communicate securely, and for OpenSSH it supports the GSSAPI thru the implementation of Kerberos service
 ## Steps matching SSO with Kerberos ones
-### User's initial auth in ssh thru gssapi/kerberos
+### User's initial auth in ssh thru gssapi/kerberos, when both ssh and local NSS/PAM provider enabled for such krb auth
 1. ssh client doing host key exchange with server: sshd, as well as crypto/algorithm negotiation, when all fine, will gen a session key to encrypt all traffic btwn them
-2. 
+2. sshd will call into local NSS callings to validate the user, if success
+3. sshd will call into local PAM, mainly pam_authenticate() sys routine to do PAM/kbdint/ChallengeResponse auth for the user, which will do auth (prompt questions and take input answer) for the user 
+1. 1. the PAM provider will prompt to get user passwd, then based on such user+client info, it will call into gssapi/krb API to do the steps of AS_REQ/AS_REP/TGS_REQ/TGS_REP/AP_REQ/AP_REP from the current KDC (aka, the kerberos service provider from such PAM)
