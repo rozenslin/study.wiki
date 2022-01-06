@@ -14,3 +14,21 @@ echo Content:$r.RawContent
 echo "`nContent fmted:`t"
 echo $r.Content | python -m json.tool
 ```
+And the payload file syntax like:
+``` powershell
+{
+  "Version": "123",
+  "Suffix": "",
+  "OperatingSystem": "rhel_7_9_generic",
+  "Name": "agent-mordor",
+  "FQDN": "172.27.10.193",
+  "CredCode": "6NaaaPOQ6CBSKbbbQBE1",
+  "Overwrite": true,
+  "Owner": "me",
+  "AgentResourceSettings": {
+    "ResourceName": "cool-mordor",
+    "ComputerClass": "Unix",
+    "SessionType": "Ssh"
+  }
+}
+```
