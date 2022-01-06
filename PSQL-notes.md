@@ -11,7 +11,7 @@ Type "help" for help.
 ```
 
 # Now connect to your target db (mostly the global or specific tenant)
-```powershell
+``` powershell
 postgres=# \dn
   List of schemas
   Name  |  Owner
@@ -20,14 +20,12 @@ postgres=# \dn
 
 postgres=#\l (this will list all db)
 
-postgres=#\d myDB (this will show db schema)
-
 postgres=# \c myDB (this will conn to db)
 psql (10.13, server 9.6.9)
 You are now connected to database "myDB" as user "postgres".
 ```
 # Now you can list table schema (\d tablename), view table contents or modify it
-
+```powershell
 myDB=# select state from machines where state = 'Disabled';
   state
 ----------
