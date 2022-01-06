@@ -147,4 +147,4 @@ For those who are curious about what on earth happens for SSL connection using c
     ---
     DONE
 ```
-  * note one tricky part of option '–servername', modern servers may support a feature called SNI, which is: server can offer diff certs upon diff service name. (so for use, if without such option, it will get the GooseGo certs instead)
+  * note one tricky part of option '–servername', modern servers may support a feature called SNI, which is: server can offer diff certs upon diff service name. (so for us, if without such option, it will get the GooseGo certs instead)
