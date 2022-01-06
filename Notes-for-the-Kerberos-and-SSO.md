@@ -1,7 +1,7 @@
 # What is Kerberos 
 * It is is a network authentication protocol designed for the strong client-server authentication by secret key crypto over the insecure network.
 * Its working scenario is:
-* * The client on behalf on the user requires the service from the server or application, such as, ssh clients connects to sshd to do login service for the user
+  * The client on behalf on the user requires the service from the server or application, such as, ssh clients connects to sshd to do login service for the user
 * * Assuming the network is not safe, which can be sniffed, means the traffic must be encrypted, and must be checked for integrity
 * * Also the participants, either client or server, are not trustable, they can be faked, means they have to be mutually validated.
 * It has a authClient + authServer + authCenter structure (3 heads)
