@@ -4,7 +4,7 @@
   * when user login into Linux thru ssh, user needs to go thru tedious authentication
   * now if he needs to jump into another machine thru ssh, SSO will do the no-passwd auth login for him on and on, instead of doing auth by himself again and again.
 ## The SSO in OpenSSH thru GSSAPI/Kerberos
-* GSSAPI (Generic Security Services API) is a protocol for applications to communicate securely, and for OpenSSH it supports the GSSAPI thru the implementation of Kerberos service based on **rfc4462**
+* GSSAPI (Generic Security Services API) is a protocol for applications to communicate securely, and for OpenSSH it supports the GSSAPI thru the implementation of Kerberos service based on **rfc4462 8372**
 ## Steps matching SSO with Kerberos ones
 ### User's initial auth in ssh thru gssapi/kerberos (elaborate this...)
 1. ssh client doing host key exchange with server: sshd, as well as crypto/algorithm negotiation, when all fine, will gen a session key to encrypt all traffic btwn them
