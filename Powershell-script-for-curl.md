@@ -25,9 +25,9 @@ And the payload file syntax like:
   "CredCode": "6NaaaPOQ6CBSKbbbQBE1",
   "Overwrite": true,
   "Owner": "me",
-  "AgentResourceSettings": {
-    "ResourceName": "cool-mordor",
-    "ComputerClass": "Unix",
+  "ConfigSettings": {
+    "SourceName": "cool-mordor",
+    "MachineType": "Unix",
     "SessionType": "Ssh"
   }
 }
