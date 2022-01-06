@@ -9,17 +9,19 @@ WARNING: Console code page (437) differs from Windows code page (1252)
          page "Notes for Windows users" for details.
 Type "help" for help.
 ```
-# To get the db
-``` powershell 
+
+# Now connect to your target db (mostly the global or specific tenant)
+```powershell
 postgres=# \dn
   List of schemas
   Name  |  Owner
 --------+----------
  public | postgres
-```
-# Now connect to your target db (mostly the global or specific tenant)
-```powershell
+
 postgres=#\l (this will list all db)
+
+postgres=#\d myDB (this will show db schema)
+
 postgres=# \c myDB (this will conn to db)
 psql (10.13, server 9.6.9)
 You are now connected to database "myDB" as user "postgres".
