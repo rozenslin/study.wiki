@@ -10,7 +10,7 @@ WARNING: Console code page (437) differs from Windows code page (1252)
 Type "help" for help.
 ```
 
-# Now connect to your target db (mostly the global or specific tenant)
+# Now connect to your target db
 ``` powershell
 postgres=# \dn
   List of schemas
