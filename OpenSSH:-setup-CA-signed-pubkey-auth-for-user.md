@@ -40,14 +40,14 @@ rozen@gondolin:~/.ssh$ ls -alh id_rsa-cert.pub
 -rw-r--r--. 1 rozen rozen 1.2K Jul  3 15:48 id_rsa-cert.pub
 ```
 # setup the openssh server and client side
-## for sshd (server side), setup sshd_config to use the public CA cert key, and copy the content of the previously generated CA pubkey into it, then restart sshd.
+* for sshd (server side), setup sshd_config to use the public CA cert key, and copy the content of the previously generated CA pubkey into it, then restart sshd.
 ``` shell
 rozen@gondolin:$ sudo cat /etc/ssh/sshd_config |grep Trust
 TrustedUserCAKeys /etc/ssh/ca_user_key.pub
 
 rozen@gondolin:~$ cat ca_user_key.pub >> /etc/ssh/ca_user_key.pub
 ```
-## for ssh (client side), put the generated user keys under its ~/.ssh dir, check the permissions:
+* for ssh (client side), put the generated user keys under its ~/.ssh dir, check the permissions:
 ``` shell
 rozen@angband:~$ ls -alh .ssh/id_rsa*
 -rw-r--r-- 1 root  root  1.7K Jul  3 15:33 .ssh/id_rsa
@@ -62,7 +62,7 @@ Kernel 2.6.32-754.el6.x86_64 on an x86_64
 Last login: Wed Jul  3 16:08:43 2019 from 172.27.10.197
 rozen@gondolin:~$
 ```
-# server log
+* server log
 ``` 
 ...
 Accepted publickey for rozen from 172.27.10.197 port 51489 ssh2: RSA-CERT SHA256:RnvfxxxbwRJ5PBIkQgFwl9kUShqbwkDseQ ID user_rozen (serial 0) CA RSA SHA256:deD8jahxxxK9P7OAHuiMHtTxQ
