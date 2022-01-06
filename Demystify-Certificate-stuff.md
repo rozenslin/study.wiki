@@ -28,10 +28,10 @@ For those who are curious about what on earth happens for SSL connection using c
     OPENSSL      Tools        Well, you must know this, including priv/pubkey, asymmetric,, etc.
 # Simple what-how by Out-of-band (OOB) authentication cases to server 'Mordor'
 * To have a https connection to webserver, the client wants:
- * Ensure the server is the genuine Mordor one, not the faked one
- * Ensure the data to/from server is encrypted, and not modified, against the Man-in-the-middle attack (MIIM)
+  * Ensure the server is the genuine Mordor one, not the faked one
+  * Ensure the data to/from server is encrypted, and not modified, against the Man-in-the-middle attack (MIIM)
 * To do this, the client needs to:
- * When initing the connection, the server will present client the certificate(s) to prove: 'I'm Mordor'
+  * When initing the connection, the server will present client the certificate(s) to prove: 'I'm Mordor'
   * The x509 certificate will contains, e.g, if it's a Mordor certificate issued and signed by GoDaddy CA service.
   * The info, including:
   1. 'issuer': who issued/signed such cert, which is the trusted third party CA (such as GoDaddy)
