@@ -1,5 +1,5 @@
 # In your machine, locate your PostgreSQL bin, such as 'psql'
-# Now connect to your target db server like:
+# Now connect to your target db server
 ``` powershell
 admin@host:C:\PostgreSQL\pgsql\bin$ ./psql -U postgres postgres                                            
 Password for user postgres:            
