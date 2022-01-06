@@ -24,8 +24,9 @@ postgres=# \c myDB (this will conn to db)
 psql (10.13, server 9.6.9)
 You are now connected to database "myDB" as user "postgres".
 ```
-# Now you can list table schema (\d tablename), view table contents or modify it
+# Now you list tables, view table contents or modify it
 ```powershell
+postgres= \d tablename (list table schema)
 myDB=# select state from machines where state = 'Disabled';
   state
 ----------
