@@ -1,4 +1,5 @@
 # What is SSO
+* Note this is based on the [Kerberos](https://github.com/rozenslin/study/wiki/Notes-for-the-Kerberos) and [OpenSSH](https://github.com/rozenslin/study/wiki/OpenSSH-basic-(TBD)) basics.
 * Single-Sign-On is handy feature for login-jump
 * The Scenario: 
   * When user logins into Linux thru ssh, user needs to go thru tedious authentication
