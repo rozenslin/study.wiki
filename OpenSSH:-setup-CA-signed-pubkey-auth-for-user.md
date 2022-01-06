@@ -42,7 +42,7 @@ rozen@gondolin:~/.ssh$ ls -alh id_rsa-cert.pub
 # setup the openssh server and client side
 ## for sshd (server side), setup sshd_config to use the public CA cert key, and copy the content of the previously generated CA pubkey into it, then restart sshd.
 ``` shell
-rozen@gondolin:$ sudo cat /etc/centrifydc/ssh/sshd_config |grep Trust
+rozen@gondolin:$ sudo cat /etc/ssh/sshd_config |grep Trust
 TrustedUserCAKeys /etc/ssh/ca_user_key.pub
 
 rozen@gondolin:~$ cat ca_user_key.pub >> /etc/ssh/ca_user_key.pub
