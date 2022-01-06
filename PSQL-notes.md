@@ -1,7 +1,7 @@
 # In your machine, locate your PostgreSQL bin, such as 'psql'
 # Now connect to your target db like:
 ``` powershell
-admin@baraddur:C:\PostgreSQL\pgsql\bin$ ./psql -U postgres postgres                                            
+admin@host:C:\PostgreSQL\pgsql\bin$ ./psql -U postgres postgres                                            
 Password for user postgres:            
 psql (10.13, server 9.6.9)
 WARNING: Console code page (437) differs from Windows code page (1252)
@@ -17,12 +17,8 @@ postgres=# \dn
 --------+----------
  public | postgres
 ```
-Now connect to your target db (mostly the global or specific tenant)
-
-1
-2
-3
-4
+# Now connect to your target db (mostly the global or specific tenant)
+```powershell
 postgres=#\l (this will list all db)
 postgres=# \c myDB (this will conn to db)
 psql (10.13, server 9.6.9)
