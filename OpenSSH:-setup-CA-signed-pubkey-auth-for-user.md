@@ -70,9 +70,9 @@ Accepted publickey for rozen from 172.27.10.197 port 51489 ssh2: RSA-CERT SHA256
 # Explained
 * the common pubkey auth is, using prev keys as example, put the content of pubkey, aka, id_rsa.pub into server's $USER/.ssh/authorized_keys2, and client side keeps the id_rsa priv key, to do the pubkey auth
 * such ca-signed pubkey auth way is: 
-* * client keeps the user priv key, aka, id_rsa
-* * client represents the CA-signed user pubkey, aka, id_rsa-cert.pub to server
-* * server uses its saved CA-pubkey, aka, the key ca_user_key.pub stored in its /etc/ssh/ca_user_key.pub to verify and get the user pubkey, aka, id_rsa.pub from that  id_rsa-cert.pub  got from client
-* * now server will use the deciphered  id_rsa.pub to work with client to complete the common pubkey auth.
-* * so the main benefit is: **you don't need to copy and add for each user's pubkey into ssh server, so far as server has CA pub key and client has user's priv key + CA-signed pubkey**.
+  * client keeps the user priv key, aka, id_rsa
+  * client represents the CA-signed user pubkey, aka, id_rsa-cert.pub to server
+  * server uses its saved CA-pubkey, aka, the key ca_user_key.pub stored in its /etc/ssh/ca_user_key.pub to verify and get the user pubkey, aka, id_rsa.pub from that  id_rsa-cert.pub  got from client
+  * now server will use the deciphered  id_rsa.pub to work with client to complete the common pubkey auth.
+  * so the main benefit is: **you don't need to copy and add for each user's pubkey into ssh server, so far as server has CA pub key and client has user's priv key + CA-signed pubkey**.
 * besides, similarly, you can also setup CA-signed hostbased auth.
