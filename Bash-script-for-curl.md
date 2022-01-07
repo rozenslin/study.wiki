@@ -1,4 +1,4 @@
-Basic bash script to use call curl for REST API test
+Basic bash script to use curl to do REST API test
 ``` shell
 #! /bin/bash
 export PATH=/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin:/usr/sbin:/sbin
