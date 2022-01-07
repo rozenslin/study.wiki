@@ -68,4 +68,5 @@
 ``` shell
   AP_REP = {session data like timestamp from Authenticator}(SKS)
 ```
-### Finally, (the client will decrypt with SKS and check the session data, if matches, means service validated), the service session starts...
+* (the client will decrypt with SKS and check the session data, if matches, means service validated)
+### Finally,  the service session starts...
