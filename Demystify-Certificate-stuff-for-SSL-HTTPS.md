@@ -149,7 +149,7 @@ For those who are curious about what on earth happens for SSL connection using c
 # How the certs work
   * now how can client/curl verify that: the certs are authentic, are real ones signed by GooseGo for Mordor?
   * it has to do '**chain cert verification**', in such way
-    * what the client got are two chained certs, mordor.crt signed by goosego.crt, what client already have is the root cert from 'GooseGo Global Root CA' , stored in its cert store /etc/pki/tls/certs/ca-bundle.crt, we here extract that cert and store it into file gooseroot.crt. (note only root cert has issuer == subject)
+    * what the client got are two chained certs, mordor.crt signed by goosego.crt, plus what client already has is the root cert from 'GooseGo Global Root CA' , stored in its cert store /etc/pki/tls/certs/ca-bundle.crt, we here extract that cert and store it into file gooseroot.crt. (note only root cert has issuer == subject)
     ``` shell
     rozen@numenor:~/x509$ openssl x509 -in gooseroot.crt -issuer -subject -noout
     issuer=  /C=US/O=GooseGo Inc/OU=www.goosego.com/CN=GooseGo Global Root CA
