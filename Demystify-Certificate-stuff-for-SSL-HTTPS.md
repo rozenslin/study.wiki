@@ -14,9 +14,10 @@ For those who are curious about what on earth happens for SSL connection using c
     CER          Suffix       Just file suffix, 'cert', or crt, cert, etc.
     ASN.1        Protocol     Abstract Syntax Notation no.1 the final data structure protocol for the certificate file
     OPENSSL      Tools        Well, you must know this, including priv/pubkey, asymmetric,, etc.
-# To have a https connection to webserver, the client wants:
-  * Ensure the server is the genuine Mordor one, not the faked one
-  * Ensure the data to/from server is encrypted, and not modified, against the Man-in-the-middle attack (MIIM)
+# To have a https connection to webserver, the client wants
+  * In our example, the server is called https://mordor.net
+  * Ensure the server is the genuine one, not the faked
+  * Ensure the data to/from server is encrypted, and not modified, against the Man-in-the-middle attack (MITM)
 # To do this, the client needs to
   * When initing the connection, the server will present client the certificate(s) to prove: 'I'm Mordor'
       * The info, including:
