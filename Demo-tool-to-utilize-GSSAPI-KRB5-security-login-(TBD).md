@@ -9,3 +9,4 @@ Demo tool to utilize GSSAPI/KRB5 security login
 ## gss_check_mechanism
 ## gss_acquire_creds
 ## gss_userok
+# Key and algorithm types
