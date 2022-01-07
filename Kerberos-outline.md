@@ -11,7 +11,7 @@
 * It's originated from Hades's hellhound, three-headed...
 
 ## Terminology
-* Client: on behalf for user, to get the service for user, such as ssh client, nfs service etc.
+* Client: on behalf for user, to get the service for user, such as ssh client, smb or nfs client etc.
 * Server: service or application provider, such as sshd, nfs server, etc. 
 * Principal: involved participants acked by KDC, such as client/service, etc.
 * KDC: third party which is trusted by both client and server to do the auth and ticketing work.
