@@ -6,7 +6,7 @@
   * Also the participants, either client or server, are not trustable, they can be faked, means they have to be mutually validated.
 * It has a authClient + authServer + authCenter structure (3 heads)
 * The auth carriers are called 'tickets' 
-* All data is encrypted and it's mutual auth, so no single side can know secret of other's. This will avoid the eavesdropping, etc.
+* All data is encrypted and it's mutual authed and validated
 * It can be easily incorporated with the unified admin database and tools, such as Microsoft AD.
 * It's originated from Hades's hellhound, three-headed...
 
