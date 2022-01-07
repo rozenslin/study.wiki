@@ -13,7 +13,7 @@ For those who are curious about what on earth happens for SSL connection using c
     DER          Data format  Distinguished encoding rules, format to encode the X509 certificate into raw binary data (for transmission use)
     CER          Suffix       Just file suffix, 'cert', or crt, cert, etc.
     ASN.1        Protocol     Abstract Syntax Notation no.1 the final data structure protocol for the certificate file
-    OPENSSL      Tools        Well, you must know this, including priv/pubkey, asymmetric,, etc.# Terms
+    OPENSSL      Tools        Well, you must know this, including priv/pubkey, asymmetric,, etc.
 # To have a https connection to webserver, the client wants:
   * Ensure the server is the genuine Mordor one, not the faked one
   * Ensure the data to/from server is encrypted, and not modified, against the Man-in-the-middle attack (MIIM)
