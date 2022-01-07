@@ -1,5 +1,5 @@
 Demo tool to utilize GSSAPI/KRB5 security login
-# How GSSAPI works
+# How GSSAPI works with Kerberos
 # How to setup local env for GSSAPI
 ## krb5 config
 ## krb5 keytabs
