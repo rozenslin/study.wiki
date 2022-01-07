@@ -21,9 +21,9 @@ For those who are curious about what on earth happens for SSL connection using c
 # To do this, the client needs to
   * When initing the connection, the server will present client the certificate(s) to prove: 'I'm Mordor'
       * The info, including:
-        1. 'issuer': who issued/signed such cert, which is the trusted third party CA (such as GooseGo)
-        2. 'subject': owner of such cert, Mordor here.
-        3. other info, start/end/extra info, etc.
+        1. _'issuer'_: who issued/signed such cert, which is the trusted third party CA (such as GooseGo)
+        2. _'subject'_: owner of such cert, Mordor here.
+        3. _other info_, start/end/extra info, etc.
       * the pubkey of the cert
         1. this is the pubkey for CA that owns such cert (Mordor)
         2. and Mordor also keeps its paired priv key
