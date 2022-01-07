@@ -148,22 +148,22 @@ For those who are curious about what on earth happens for SSL connection using c
   * so goosego.crt is issued by 'GooseGo Global Root CA' for 'GooseGo TLS... CA1' , and mordor.crt is issued by 'GooseGo TLS CA1' for 'Mordor'
 # How the certs work
   * now how can client/curl verify that: the certs are authentic, are real ones signed by GooseGo for Mordor?
-  * it has to do 'chain cert verification', in such way
-    * what the client got are two chained certs, mordor.crt signed by goosego.crt, what client already have is the root cert from 'GooseGo Global Root CA' , stored in its cert store /etc/pki/tls/certs/ca-bundle.crt, we here extract that cert and store it into file digiroot.crt. (note only root cert has issuer == subject)
+  * it has to do '**chain cert verification**', in such way
+    * what the client got are two chained certs, mordor.crt signed by goosego.crt, what client already have is the root cert from 'GooseGo Global Root CA' , stored in its cert store /etc/pki/tls/certs/ca-bundle.crt, we here extract that cert and store it into file gooseroot.crt. (note only root cert has issuer == subject)
     ``` shell
-    rozen@numenor:~/x509$ openssl x509 -in digiroot.crt -issuer -subject -noout
+    rozen@numenor:~/x509$ openssl x509 -in gooseroot.crt -issuer -subject -noout
     issuer=  /C=US/O=GooseGo Inc/OU=www.goosego.com/CN=GooseGo Global Root CA
     subject= /C=US/O=GooseGo Inc/OU=www.goosego.com/CN=GooseGo Global Root CA
     ```
-    * client only ensures so far it trusts the digiroot.crt, which is downloaed/prepared before this
-    * so, the client will only trust the cert that's really directly or intimediately signed by digiroot.crt, that's the the cert is singed by cert that's signed by digiroot.crt. (chained)
+    * client only ensures so far it trusts the gooseroot.crt, which is downloaded/stored before this
+    * so, the client will only trust the cert that's really directly or intimediately signed by digiroot.crt, that's the the cert is singed by cert that's signed by gooseroot.crt. (chained)
     * the way client to verify is as:
-    * it uses the pubkey of digiroot.crt o decode the signature of goosego.crt,
-      1. if success, it means goosego.crt is really signed by digiroot.crt (by  'GooseGo Global Root CA', our trusted CA)
+    * it uses the pubkey of gooseroot.crt o decode the signature of goosego.crt,
+      1. if success, it means goosego.crt is really signed by gooseroot.crt (by  'GooseGo Global Root CA', our trusted CA)
       2. upon success, the decoded data contains the checksum from the cert data from goosego.crt, so client will use the same hash algo to generate such hash locally again, and compare the hash/checksum with the decoded one, if matches, it proves:
-        1. goosego.crt is not faked, it's really signed by digiroot.crt
+        1. goosego.crt is not faked, it's really signed by gooseroot.crt
         2. goosego.crt is not modified, it's exactly same data as when digiroot was signing it.
-        3. so nobody, including owner of goosego.crt, can fake such cert, because such used pubkey can only decode the signature that's encoded by digiroot priv key, and the hash ensure the client got same data as goosego and digiroot did.
+        3. so nobody, including owner of goosego.crt, can fake such cert, because such used pubkey can only decode the signature that's encoded by gooseroot priv key, and the hash ensure the client got same data as goosego and gooseroot did.
       3. for all other cases (faked signature, modified data in traffic), it will get failure in decode or checksum check.
     * now we use openssl to simulate the verify for 'mordor.crt is really signed by goosego.crt':
     ``` shell
