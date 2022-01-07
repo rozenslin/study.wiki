@@ -146,7 +146,7 @@ For those who are curious about what on earth happens for SSL connection using c
     subject= /C=US/O=GooseGo Inc/CN=GooseGo TLS RSA SHA256 2020 CA1
     ```
   * so goosego.crt is issued by 'GooseGo Global Root CA' for 'GooseGo TLS... CA1' , and mordor.crt is issued by 'GooseGo TLS CA1' for 'Mordor'
-# How the certs works 
+# How the certs work
   * now how can client/curl verify that: the certs are authentic, are real ones signed by GooseGo for Mordor?
   * it has to do 'chain cert verification', in such way
     * what the client got are two chained certs, mordor.crt signed by goosego.crt, what client already have is the root cert from 'GooseGo Global Root CA' , stored in its cert store /etc/pki/tls/certs/ca-bundle.crt, we here extract that cert and store it into file digiroot.crt. (note only root cert has issuer == subject)
