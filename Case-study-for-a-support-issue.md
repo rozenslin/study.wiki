@@ -25,8 +25,9 @@ Steps:
   * now build exactly same code base for that crashed daemon with debuginfo
   * then run the wdb against the new binary with that core dump file again
   * still cannot locate anything, because of HPUX's bad/outdated gcc support
-  * had to do the hard way to 'guess' the function from the current register/args:
-   * now we have:
+
+# Had to do the hard way to 'guess' the function from the current register/args:
+  * now we have:
 ``` shell
     Program received signal SIGSEGV, Segmentation fault
       si_code: 2 - SEGV_ACCERR - Invalid Permissions for object.
@@ -45,7 +46,7 @@ Steps:
     #10 0x4015d30:0
     (wdb)
 ```
-   * now dig into the crash point:
+  * now dig into the crash point:
 ``` shell
     (wdb) disas __crypt_r
     ...  br.call.dptk.few rp=0x200000007ead3ba0;;
@@ -55,13 +56,14 @@ Steps:
     gr35: 0
 
 ```
-   * here we found it tries to call the func from gr35, which is addr:0, nil ptr, thus crashed.
-   * now go up the backtrace since layer 5~ 8 must include our binary function, the ways is same as prev:
-     * disas the function, 
-     * check the args/registers to know how many args each function has, and their possible type
-     * also check their return value type according to the arch convention
-   * with the basic info of the frames, check our code for 'where possibly we may call into #4 and have the frame like #5~#8?
-   * now comes the luck! **We found, the #8 may possibly have the arg list as well as return value as**
+  * here we found it tries to call the func from gr35, which is addr:0, nil ptr, thus crashed.
+  * now go up the backtrace since layer 5~ 8 must include our binary function, the ways is same as prev:
+    * disas the function, 
+    * check the args/registers to know how many args each function has, and their possible type
+    * also check their return value type according to the arch convention
+  * with the basic info of the frames, check our code for 'where possibly we may call into #4 and have the frame like #5~#8?
+## Luck comes!
+  * now comes the luck! **We found, the #8 may possibly have the arg list as well as return value as**
 ``` C
     ptr func(int, int, ptr, int, ptr, ptr);
 ```
