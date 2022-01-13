@@ -26,4 +26,3 @@ Steps:
   * then run the wdb against the new binary with that core dump file again
   * still cannot locate anything, because of HPUX's bad/outdated gcc support
   
-
