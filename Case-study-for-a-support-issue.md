@@ -61,7 +61,7 @@ Steps:
      * check the args/registers to know how many args each function has, and their possible type
      * also check their return value type according to the arch convention
    * with the basic info of the frames, check our code for 'where possibly we may call into #4 and have the frame like #5~#8?
-   * now comes the luck! **We found, the #8 may possibly has the arg list as well as return value as**
+   * now comes the luck! **We found, the #8 may possibly have the arg list as well as return value as**
 ``` C
     ptr func(int, int, ptr, int, ptr, ptr);
 ```
