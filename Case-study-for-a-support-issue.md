@@ -1,4 +1,4 @@
-This is a case study for an interesting customer issue I got years ago.
+This is a case study for an interesting customer issue I got years ago. With sensitive info removed.
 # Background:
 * We have a service/daemon running on customer's Unix machine, the Unix is HPUX PA-RISC
 * Customer reported the daemon crashed on some use case
