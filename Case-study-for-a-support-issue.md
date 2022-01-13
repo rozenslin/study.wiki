@@ -45,3 +45,30 @@ Steps:
     #10 0x4015d30:0
     (wdb)
 ```
+   * now dig into the crash point:
+``` shell
+    (wdb) disas __crypt_r
+    ...  br.call.dptk.few rp=0x200000007ead3ba0;;
+    0x200000007ead3750:0 <pam_sm_authenticate+0x1290>:
+    0x200000007ec8e5b0:1 <__crypt_r+0x61>: ld1 ret0=[r35]
+    (gdb) info reg r35
+    gr35: 0
+
+```
+   * here we found it tries to call the func from gr35, which is addr:0, nil ptr, thus crashed.
+   * now go up the backtrace since layer 5~ 8 must include our binary function, the ways is same as prev:
+     * disas the function, 
+     * check the args/registers to know how many args each function has, and their possible type
+     * also check their return value type according to the arch convention
+   * with the basic info of the frames, check our code for 'where possibly we may call into #4 and have the frame like #5~#8?
+   * now comes the luck! **We found, the #8 may possibly has the arg list as well as return value as**
+``` C
+    ptr func(int, int, ptr, int, ptr, ptr);
+```
+   * luckily, we found our code exactly have such function in a possible calling stack that matches it, as
+``` C
+    ptr InitCache(int, bool, ptr, int, ptr, ptr);
+```
+   * then we try locally for the possible case of such calling stack for such InitCache() function with the similar args value as found from such backtrace, then EUREKA! **It crashed at same place!**, and we got backtrace with exactly same layers and #8 as InitCache().
+
+This is the point we finally locate the root cause, repro locally thus fixed it at once.
