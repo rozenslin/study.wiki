@@ -144,3 +144,44 @@ Even with suffix, we still have another problem of
     * suffix/failure: by node.suffix, to jump when current path fails/ends
     * output: by node.output, to output all found matches/States
   * Thus with any input, the traverse time will be just linear **O(m+)**, and the output/States will be **finite**, thus an automaton.
+
+# Here we can do the search
+Basically, the linear search logic will be just
+* Start from root, if can find next char of T in current.child, 
+  * goto that child node
+  * if that node is pattern ending, this is a match
+  * if that node has output link not nil, need to go that link, add it as a match, then go on for that link's output link for all reached matches
+  * then go on for next char
+* If next char not find in current.child, 
+  * set current as its suffix
+  * if still not in its child, go on till reaching root or found in its child
+  * if still not found, the go on for next char
+  * if found in the end, go on but check current char again
+* The codes like:
+``` go
+   cur := trie root
+   foreach [i, ch] in text {
+       // if found, follow the child
+       if cur.child[ch].exists {
+           cur = cur.child[ch]
+           if cur.index >= 0 {
+              add 'cur.index and i' into match result // this will show pattern[cur.index] occurs at pos i of T
+           }
+           tmp := cur.output
+           while tmp != nil {
+               add 'tmp.index and i' into match result 
+           }
+           continue
+       }
+        
+       // if not found, follow the suffix
+       while cur != root && cur.child[ch].not exists {
+           cur = cur.suffix
+       }
+
+       // 
+       if cur.child[ch].exists {
+         --i // need to check current char again in new node
+       }
+   }
+```
