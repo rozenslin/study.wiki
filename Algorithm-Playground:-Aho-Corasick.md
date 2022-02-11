@@ -1,4 +1,5 @@
-Aho-Corasick is a special algorithm for the problem like this:
+Aho-Corasick is a special algorithm for the 'multiple string patterns match in long text' problem
+# The Problem
 * given a list of patterns (P1, P2, ... Pk), with total length = **n**
 * now search and list all matches of patterns in the input string T which has length = **m**, with small timecost
 For example:
@@ -11,3 +12,9 @@ pattern : no occurs at: 4,
 pattern : tin occurs at: 3,
 pattern : tino occurs at: 4,
 ```
+# Possible solutions
+* naive way, directly foreach the P1, P2, ... Pk against the foreach of T, so the time will be **O(n*m)**
+* better way, KMP which is linear for one matches one, so the time will be **O(k*m + n)**
+* this way, Aho-Corasick, will be better, to have total timecost as *O(n+m+z)**, here z is the number of matches, so this cost only linear time even for very long T (big m)
+
+# The approach
