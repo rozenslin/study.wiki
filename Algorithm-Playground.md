@@ -13,4 +13,4 @@ Hope this will save others' time of 'picking up questions from Leet code', they 
 Even this not helps, still, **coding and the tough algorithm will be fun enough for myself**
 
 So far I have:
-https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick
+[Aho-Corasick](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick)
