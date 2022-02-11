@@ -32,7 +32,8 @@ struct Node {
    int index := -1
 }
 ```
-## First, build the trie from the patterns, time cost **O(n)**, basic logic is:
+## Now build the trie from the patterns
+Time cost is **O(n)**, basic logic is:
 ``` go
 root := new Node
 cur := root 
@@ -52,3 +53,13 @@ foreach [i, str] in patterns {
     cur.index = i
 }
 ```
+## Now with the bare trie, what will be the timecost for search match
+### It shall be like:
+``` shell
+         foreach the T over the trie;
+              output the matched nodes
+              break if hit path end or found not matched nodes
+         then restart foreach again for T[1:], then again for T[2:], ...
+```
+### so the worst case is like one longest path/pattern always matches;
+### thus time will be Lmax * (m-Lmax) = **O(Lmax * m)** (suppose m >> Lmax)
