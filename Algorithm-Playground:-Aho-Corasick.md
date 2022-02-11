@@ -1,4 +1,5 @@
 Aho-Corasick is a special algorithm for the 'multiple string patterns match in long text' problem
+# Full code at: 
 # The Problem
 * given a list of patterns (P1, P2, ... Pk), with total length = **n**
 * now search and list all matches of patterns in the input string T which has length = **m**, with small timecost
@@ -185,3 +186,11 @@ Basically, the linear search logic will be just
        }
    }
 ```
+# Improvement for smaller mem usage: 
+We can actually use C code to **implement the 3 automaton functions by simply 3 arrays**
+``` C
+goto:    g[node no.][char] = child node no. // this will show current node number, and the array of (child char and child node address)
+failure: f[node no.] = suffix link node no. // this will show suffix link, which node's suffix is which node
+output:  o[node no.] = output link node no. // similar, 
+```
+But it's tricky, and not clearly as the Node.links way.
