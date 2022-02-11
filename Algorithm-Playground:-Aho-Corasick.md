@@ -26,10 +26,10 @@ struct Node {
    // map to hold all child nodes info, element as {char of child Node, address of child Node}
    map[char]Node* child,
    // see later
-   Node* suffix,
-   Node* output,
+   Node* suffix := nil
+   Node* output := nil
    // whether this node is pattern ending
-   int index
+   int index := -1
 }
 ```
 ## First, build the trie from the patterns, time cost **O(n)**, basic logic is:
@@ -37,12 +37,18 @@ struct Node {
 root := new Node
 cur := root 
 foreach [i, str] in patterns {
-    foreach [i, ch] in str {
+    foreach ch in str {
        // if found such char in trie, follow it
        if cur.child[ch].exists {
           cur = cur.child[ch]
           continue
        }
+       // else create a new node and add it
+       node := new Node
+       cur.child[ch] = node
+       cur = node
     }
+    // setup index to indicate ending
+    cur.index = i
 }
 ```
