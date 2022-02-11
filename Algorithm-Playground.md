@@ -1,0 +1,9 @@
+Why do I create this?
+I found it pretty frustrating when got reviews, any time when got thrown a tricky question like from ** LEET code**, theres is only two results:
+- I know/remember that question and its **preferred answer**, then everyone happy... we can move on
+- I don't know/remember that, cannot figure out it in 30minutes, then... I will be failed, no other chance to show what I have done and what can I don for the new jobs...
+
+It's absolutely sure 'you cannot answer the tricky questions from specific Leet code' != 'you cannot fix the problem of that question's level'
+
+So I want to note down my experience of the algorithms, **only the most complicated and interesting ones** as a show of 'what level can I do', hope this will save other's time of 'picking up questions from Leet code', they can just pick up one here for me to explain **all details and codes to them**.
+Even not helps, still, **coding and the tough algorithm will be fun enough for myself**
