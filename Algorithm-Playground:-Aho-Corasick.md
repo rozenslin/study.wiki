@@ -19,6 +19,7 @@ For example:
 
 # The approach
 The keypoint of the algorithm is to **create a automaton(finite state machine) thru building a trie from the patterns**, then the search will be just a linear **O(m+)** cost
+Here will not cover the math. stuff of 'automaton', just understand it as the 'algorithm robot', it has some data structure built from patterns, and upon **any given input, it will have unique finite results**
 ## First, design the nodes/states for all the chars from patterns
 It has diff solution, here we use the linked nodes like:
 ``` C
