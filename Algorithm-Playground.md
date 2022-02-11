@@ -6,4 +6,5 @@ I found it pretty frustrating when got reviews, any time when got thrown a trick
 It's absolutely sure **'you cannot answer the tricky questions from specific Leet code' != 'you cannot fix the problem of that question's level'**
 
 So I want to note down my experience of the algorithms, **only the most complicated and interesting ones** as a show of 'what level can I do', hope this will save other's time of 'picking up questions from Leet code', they can just pick up one here for me to explain **all details and codes to them**.
-Even not helps, still, **coding and the tough algorithm will be fun enough for myself**
+
+Even this not helps, still, **coding and the tough algorithm will be fun enough for myself**
