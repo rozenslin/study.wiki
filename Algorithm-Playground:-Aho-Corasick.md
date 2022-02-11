@@ -19,6 +19,29 @@ For example:
 
 # The approach
 The keypoint of the algorithm is to **create a automaton(finite state machine) thru building a trie from the patterns**, then the search will be just a linear **O(m+)** cost
-## First, design the nodes/states for all the chars from patterns, it has diff solution, here we use the linked nodes
+## First, design the nodes/states for all the chars from patterns
+It has diff solution, here we use the linked nodes like:
+``` C
+struct Node {
+   // map to hold all child nodes info, element as {char of child Node, address of child Node}
+   map[char]Node* child,
+   // see later
+   Node* suffix,
+   Node* output,
+   // whether this node is pattern ending
+   int index
+}
 ## First, build the trie from the patterns, time cost **O(n)**, basic logic is:
-``` shell
+``` go
+root := new Node
+cur := root 
+foreach [i, str] in patterns {
+    foreach [i, ch] in str {
+       // if found such char in trie, follow it
+       if cur.child[ch].exists {
+          cur = cur.child[ch]
+          continue
+       }
+    }
+}
+```
