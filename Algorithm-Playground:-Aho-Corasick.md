@@ -31,6 +31,7 @@ struct Node {
    // whether this node is pattern ending
    int index
 }
+```
 ## First, build the trie from the patterns, time cost **O(n)**, basic logic is:
 ``` go
 root := new Node
