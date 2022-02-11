@@ -135,3 +135,12 @@ Even with suffix, we still have another problem of
 
     }
 ```
+## Conclusion of such trie
+* In total, the time cost is O(2n), so the scale is still O(n)
+* In terms, we have created the **automaton**, with
+  * The 'State' is each Node
+  * It has 3 functions:
+    * goto: by the node.child, to follow and go on if keeping finding matched chars/Nodes/States
+    * suffix/failure: by node.suffix, to jump when current path fails/ends
+    * output: by node.output, to output all found matches/States
+  * Thus with any input, the traverse time will be just linear **O(m+)**, and the output/States will be **finite**, thus an automaton.
