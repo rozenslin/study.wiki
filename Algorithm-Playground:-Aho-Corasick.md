@@ -54,12 +54,49 @@ foreach [i, str] in patterns {
 }
 ```
 ## Now with the bare trie, what will be the timecost for search match
-### It shall be like:
+* It shall be like:
 ``` shell
          foreach the T over the trie;
               output the matched nodes
               break if hit path end or found not matched nodes
          then restart foreach again for T[1:], then again for T[2:], ...
 ```
-### so the worst case is like one longest path/pattern always matches;
-### thus time will be Lmax * (m-Lmax) = **O(Lmax * m)** (suppose m >> Lmax)
+* so the worst case is like one longest path/pattern always matches;
+* thus time will be Lmax * (m-Lmax) = **O(Lmax * m)** (suppose m >> Lmax)
+## How can we improve this by 'avoid restart from root again'
+* The situation is, when current path ends/fails, we don't need to always restart from root, since some already checked
+* So we can just jump to the 'longest suffix/substring' of current one, this is called the 'suffix link' in the Node
+The graph is like
+* The logic of 'decide the suffix link of current node' is:
+** It must be current.(parent node).suffix.(child node) if that node has same char as current one's, or
+** It is current.(parent node).suffix.suffix...(child node) till that node has same char, or
+** Current char cannot be found in any place, so the suffix is root (has to restart from root)
+** The graph is like:
+** The logic is like (we need to do breadth-first-search for all nodes, thus thru a FIFO queue to traverse and handle all them):
+``` go
+    q := new queue
+    root.suffix = root
+    foreach [k, node] root.child {
+        node.suffix = root
+        q.push(node)
+    }
+
+    while q.size() != 0 {
+        cur := q.front()
+        q.pop()
+
+        foreach [ch, node] in cur.child {
+            tmp := cur.suffix
+            while tmp.child[ch].not exists {
+                tmp = tmp.suffix
+            }
+
+            if tmp.child[ch].exists {
+                node.suffix = tmp.child[ch]
+            } else {
+                node.suffix = root
+            }
+            q.push(node)
+        }
+    }
+```
