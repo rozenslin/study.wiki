@@ -186,7 +186,11 @@ Basically, the linear search logic will be just
        }
    }
 ```
-## Time conclusion: build trie: O(n), add suffix and output links: O(n), search O (m + z), here z is the number of matches, aka, the jump/check times from the output links, so in total for scalability, we archieved:
+## Time conclusion: 
+* build trie: O(n), 
+* add suffix and output links: O(n), 
+* search O (m + z), here z is the number of matches, aka, the jump/check times from the output links, 
+* so in total for scalability, we achieved:
 ## **O(n + m + z)!**
 # Improvement for smaller mem usage: 
 We can actually use C code to **implement the 3 automaton functions by simply 3 arrays**
