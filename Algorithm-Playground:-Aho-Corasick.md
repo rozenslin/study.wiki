@@ -103,3 +103,35 @@ The graph is like
         }
     }
 ```
+## Another problem
+Even with suffix, we still have another problem of
+* When traversing the trie and hitting one match, it's possible such pattern have other patterns as substring, this means those patterns are already matched here too
+* Without this, we have to start from root for other pattern means the suffix trick does not help at all
+* So we need to fix this by one more link in Node, the 'output', this will store the info of 'all other patterns also matched at such step'
+* The logic will be
+  * The output link of current node must be its suffix link if that suffix is pattern ending, or
+  * It shall be that suffix.output, thus either nil or nonnil output link
+* The graph is like
+* Back to the prev BFS codes, it shall be like
+``` go
+    ...
+    while q.size() != 0 {
+        // get the front node
+        cur := q.front()
+        q.pop()
+
+        // set the suffix for its children
+        foreach [ch, node] in cur.child {
+            ...
+            q.push(node)
+        }
+
+        // set the output itself
+        if cur.suffix.inde >= 0 {
+            cur.output = cur.suffix
+        } else {
+            cur.output = cur.suffix.output
+        }
+
+    }
+```
