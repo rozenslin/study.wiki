@@ -1,18 +1,17 @@
 Aho-Corasick is a special algorithm for the 'multiple string patterns match in long text' problem
-# Full code at: 
+# Full code at [aho.cpp](https://github.com/rozenslin/study/blob/main/cpp/aho.cpp), running result as:
+```
+patterns: in, no, tin, tina, tino, sting,
+text: stinoin
+pattern : in occurs at: 3, 6,
+pattern : no occurs at: 4,
+pattern : tin occurs at: 3,
+pattern : tino occurs at: 4,
+```
 # The Problem
 * given a list of patterns (P1, P2, ... Pk), with total length = **n**
-* now search and list all matches of patterns in the input string T which has length = **m**, with small timecost
-For example:
-``` shell 
-  given patterns: in, no, tin, tina, tino, sting,
-  input text: stinoin
-  then the match result will be like:
-  pattern : in occurs at: 3, 6, (of text)
-  pattern : no occurs at: 4,
-  pattern : tin occurs at: 3,
-  pattern : tino occurs at: 4,
-```
+* now search and list all matches of patterns in the input string T which has length = **m**, with small timecost, running result as prev. shows.
+
 # Possible solutions
 * naive way, directly foreach the P1, P2, ... Pk against the foreach of T, so the time will be **O(n*m)**
 * better way, KMP which is linear for one matches one, so the time will be **O(k*m + n)**
