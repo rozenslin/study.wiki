@@ -1,5 +1,5 @@
 So far I have:
-* [Aho-Corasick](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick)
+* [O(n+m+z) for Aho-Corasick](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick)
 
 Why do I create this?
 
