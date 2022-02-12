@@ -14,6 +14,3 @@ So I want to note down my experience of the algorithms, **only the most complica
 Hope this will save others' time of 'picking up questions from Leet code', they can just pick up one here for me to explain **all details and codes to them**, this will be much more amazing than those tricky questions.
 
 Even this not helps, still, **coding and the tough algorithm will be fun enough for myself**
-
-So far I have:
-* [Aho-Corasick](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick)
