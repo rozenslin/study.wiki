@@ -1,3 +1,6 @@
+So far I have:
+* [Aho-Corasick](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick)
+
 Why do I create this?
 
 I found it pretty frustrating when got reviews, any time when got thrown a tricky question like from _LEET code_, theres are only two results:
