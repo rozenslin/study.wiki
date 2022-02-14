@@ -58,6 +58,8 @@ foreach [i, str] in patterns {
 }
 ```
 ## Now with the bare trie, what will be the timecost for search match
+* The current trie graph is like (simpler example of patterns 'in, tin, tina, string'):
+![](https://github.com/rozenslin/study/blob/main/images/aho1.png)
 * It shall be like:
 ``` shell
          foreach the T over the trie;
@@ -70,13 +72,12 @@ foreach [i, str] in patterns {
 ## How can we improve this by 'avoid restart from root again'
 * The situation is, when current path ends/fails, we don't need to always restart from root, since some already checked
 * So we can just jump to the 'longest suffix/substring' of current one, this is called the 'suffix link' in the Node
-The graph is like
 * The logic of 'decide the suffix link of current node' is:
   * It must be current.(parent node).suffix.(child node) if that node has same char as current one's, or
   * It is current.(parent node).suffix.suffix...(child node) till that node has same char, or
   * Current char cannot be found in any place, so the suffix is root (has to restart from root)
-  * The graph is like: (simpler, take patterns 'in, tin, tina, sting' as example':
-![](https://github.com/rozenslin/study/blob/main/images/aho1.png)
+  * The graph is like:
+![](https://github.com/rozenslin/study/blob/main/images/aho2.png)
   * The logic is like (we need to do breadth-first-search for all nodes, thus thru a FIFO queue to traverse and handle all them):
 ``` go
     q := new queue
