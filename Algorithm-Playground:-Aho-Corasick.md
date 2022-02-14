@@ -76,7 +76,7 @@ foreach [i, str] in patterns {
   * It must be current.(parent node).suffix.(child node) if that node has same char as current one's, or
   * It is current.(parent node).suffix.suffix...(child node) till that node has same char, or
   * Current char cannot be found in any place, so the suffix is root (has to restart from root)
-  * The graph is like:
+  * The graph now as:
 ![](https://github.com/rozenslin/study/blob/main/images/aho2.png)
   * The logic is like (we need to do breadth-first-search for all nodes, thus thru a FIFO queue to traverse and handle all them):
 ``` go
@@ -114,7 +114,8 @@ Even with suffix, we still have another problem of
 * The logic will be
   * The output link of current node must be its suffix link if that suffix is pattern ending, or
   * It shall be that suffix.output, thus either nil or nonnil output link
-* The graph is like
+* The graph now as:
+![](https://github.com/rozenslin/study/blob/main/images/aho3.png)
 * Back to the prev BFS codes, it shall be like
 ``` go
     ...
