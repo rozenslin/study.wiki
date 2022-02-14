@@ -70,7 +70,7 @@ foreach [i, str] in patterns {
 * so the worst case is like one longest path/pattern always matches;
 * thus time will be Lmax * (m-Lmax) = **O(Lmax * m)** (suppose m >> Lmax)
 ## How can we improve this by 'avoid restart from root again'
-* The situation is, when current path ends/fails, we don't need to always restart from root, since some already checked
+* The situation is, when current path ends/fails, we don't need to always restart from root, since some already got checked
 * So we can just jump to the 'longest suffix/substring' of current one, this is called the 'suffix link' in the Node
 * The logic of 'decide the suffix link of current node' is:
   * It must be current.(parent node).suffix.(child node) if that node has same char as current one's, or
@@ -93,7 +93,7 @@ foreach [i, str] in patterns {
 
         foreach [ch, node] in cur.child {
             tmp := cur.suffix
-            while tmp.child[ch].not exists {
+            while tmp != root && tmp.child[ch].not exists {
                 tmp = tmp.suffix
             }
 
