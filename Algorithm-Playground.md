@@ -3,7 +3,7 @@ So far I have:
 
 Why do I create this?
 
-I found it pretty frustrating when got interviews, any time when got thrown a tricky question like from _LEET code_, theres are only two results:
+I found it pretty frustrating when got interviews, any time when got thrown a tricky question like from ~~_LEET code_~~, theres are only two results:
 - I know/remember that question and its **preferred answer**, then everyone happy... we can move on
 - I don't know/remember that, cannot figure out it in 30minutes, then... I will be failed, no chance to show what I have done and what can I don for the new jobs...
 
