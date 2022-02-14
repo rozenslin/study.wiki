@@ -203,3 +203,5 @@ failure: f[node no.] = suffix link node no. // this will show suffix link, which
 output:  o[node no.] = output link node no. // similar, 
 ```
 But it's tricky, and not clearly as the Node.links way.
+# Improvement for 'incremental' patterns
+As introduced by mathematician Bertrand Meyer, there is also an improvement to, instead of having patterns specified, add new patterns into trie for matching, not covered in such article...
