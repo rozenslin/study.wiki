@@ -19,7 +19,7 @@ pattern : tino occurs at: 4,
 * this way, Aho-Corasick, will be even better, to have total timecost as **O(n+m+z)**, here z is the number of matches, so this costs only linear time even for very long T (big m)
 
 # The approach
-The keypoint of the algorithm is to **create a automaton(finite state machine) thru building a trie from the patterns**, then the search will be just a linear **O(m+)** cost
+The keypoint of the algorithm is to **create an automaton(finite state machine) thru building a trie from the patterns**, then the search will be just a linear **O(m+)** cost
 
 Here will not cover the math. stuff of 'automaton', just understand it as the 'algorithm robot', it has some data structure built from patterns, and upon **any given input, it will have unique finite results**
 
