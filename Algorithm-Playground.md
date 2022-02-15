@@ -6,7 +6,7 @@ Why do I create this?
 I found it pretty funny when got interviews, any time when got thrown a tricky question like from ~~_LEET code_~~, theres are only two results:
 - I know/remember that question and its **preferred answer**, then everyone happy... we can move on
 - I don't know/remember that, cannot figure out it in 30minutes, then... I will be failed, no chance to show what I have done and what can I do...
-Citing the famous 'Homebrew creator failed by 'binary tree' anecdote: https://twitter.com/mxcl/status/608682016205344768?lang=en
+Citing the famous 'Homebrew creator failed by 'binary tree' [Anecdote](https://twitter.com/mxcl/status/608682016205344768?lang=en)
 
 But neither result can prove anything! It's just I know/don't know that tricky answer != I can/cannot handle the problems of same or higher level, thus a real capability review will become just a **'dice game for luck'**
 
