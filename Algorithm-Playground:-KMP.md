@@ -71,6 +71,7 @@ if lps[j-1] =x, then it must be
   * I. before such step, last step, we already have **T[...:i-1] == P[0:j-1]**
   * II. (we need to 'drift right') now for such step we must also have **T[...:i-1] == P[0:x-1]**
   * simple drawing like:
+![](https://github.com/rozenslin/study/blob/main/images/kmp.png)
   * reason is simple, if either not, we cannot start from **P[x] vs T[i]**
   * III. from I. II., since x <= j, we know **P[0:x-1] must be suffix of P[0:j-1]**
   * IV. thus it must be **P[0:x-1] == P[j-x:j-1]**
