@@ -3,7 +3,7 @@ KMP is a classic algorithm for the problem like this:
 ```
 Given a text T, len = m, and a pattern P, len = n, now find all the matches of P in T.
 ```
-Full codes at **[kmp.cpp](https://github.com/rozenslin/study/blob/main/cpp/kmp.cpp)**
+## Full codes at **[kmp.cpp](https://github.com/rozenslin/study/blob/main/cpp/kmp.cpp)**
 
 Running example as:
 ```
