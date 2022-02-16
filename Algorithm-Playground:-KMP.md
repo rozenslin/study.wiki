@@ -26,9 +26,9 @@ P:	AABA
 - we got first match of P in T ending at T[3]
 - now we need to try new match, instead of 'normal back and one step forward', aka, start from P[0], as P[0] vs T[1]
 - we can 'drift right' more directly starting from P[1] vs T[4], since from P content, we already know this
--- starting from P[0] vs T[1] will not match, same as P[0] vs T[2], ...
--- starting from P[0] vs T[3], we know now it must be P[0] == T[3]
--- thus we can directly start from P[1] vs T[4], we **don't need to start T from T[1], neither P from P[0]**
+> starting from P[0] vs T[1] will not match, same as P[0] vs T[2], ...
+> starting from P[0] vs T[3], we know now it must be P[0] == T[3]
+> thus we can directly start from P[1] vs T[4], we **don't need to start T from T[1], neither P from P[0]**
 - we will prove this later, now simply, for rematch case, for** current T[i], it does not need to go back, we just need to know the next starting point P[x]**
 - we store such 'starting point' of each pos/state in an array lps[n], so now we have to search logic as
 ``` go
