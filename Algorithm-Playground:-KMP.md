@@ -55,7 +55,10 @@ P:	AABA
 - by this, we can do the search in just **O(m)**, now we need to prove this and create the lps[]
 # Prove the method
 I found it will be much easier to prove in the math style instead of the brain-exploding 'real run case', so just like this:
-## _for subpattern P[0:j-1], len = j, if lps[j-1] =x, then it must be **P[0:x-1] == P[j-x:j-1]**_
+## First to prove
+```
+for subpattern P[0:j-1], len = j, if lps[j-1] =x, then it must be **P[0:x-1] == P[j-x:j-1]**
+```
 - suppose now the index to be matched in T is i and in P is j, aka **T[i] vs P[j]**
 - if now we need to reset j, either after finished match of failed match
 - as shown before we store/mark the jump target/index as **lps[j-1] = x **, note lps[j-1] means the '_next jump index for the subpattern P[0:j-1] (aka, for len = j)_', now
