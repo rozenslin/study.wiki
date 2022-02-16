@@ -3,7 +3,7 @@ KMP is a classic algorithm for the problem like this:
 ```
 Given a text T, len = m, and a pattern P, len = n, now find all the matches of P in T.
 ```
-Running example as:
+Full codes at [kmp.cpp](https://github.com/rozenslin/study/blob/main/cpp/kmp.cpp), Running example as:
 ```
 text:		ADAABAACAADAABAABA
 pattern:	AABA
@@ -119,3 +119,11 @@ build_lps:
         }
     }
 ```
+# Conclusion
+Based on the proved methods/logic, we now have the KMP search codes contains mostly just:
+```go
+   call build_lps from P
+   call KMP_search from  P, lps, T
+```
+Now we can do such one vs one pattern match in total linear time as
+## **O(n+m)!**
