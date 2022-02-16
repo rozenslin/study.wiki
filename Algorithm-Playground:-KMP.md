@@ -129,5 +129,7 @@ Based on the proved methods/logic, we now have the KMP search codes contains mos
 ```
 Now we can do such one vs one pattern match in total linear time as
 ## **O(n+m)!**
+## Want automaton for this?
+Similar to Aho-Corasick, this can also be deemed and done thru automaton, taking the lps[] into a finite state machine, but that will be overkill..
 ## Limits
 This only works fine for one vs one match, for the multi K patterns vs one text, KMP will need **O(K*m + n)**, so that's for [Aho-Corasick](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick)
