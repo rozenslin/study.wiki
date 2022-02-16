@@ -58,7 +58,7 @@ KMP_search:
 - by this, we can do the search in just **O(m)**, now we need to prove this and create the lps[]
 # Prove the method
 I found it will be much easier to prove in the math style instead of the brain-exploding 'real run case', so just like this:
-## First to prove
+## First to prove for KMP_search logic
 ```
 for subpattern P[0:j-1], len = j;
 if lps[j-1] =x, then it must be 
@@ -76,7 +76,7 @@ if lps[j-1] =x, then it must be
   * IV. thus it must be **P[0:x-1] == P[j-x:j-1]**
 - So we have **P[0:x-1] == P[j-x:j-1]**, this is same for both cases, e.g., for 'start after finished a match', here **j will be just n**
 - Here we got the way of **getting such x**, now we know **in such subpattern P[0:j-1], x is, the longest prefix before x matches the suffix**, hence the term of **longest prefix and suffix, aka lps, the array name**
-## Second to prove and calc
+## Second to prove and calc for build_lps logic
 Now we prove the **lps way will work, and how to get such lps array for total P string**.
 
 Then we need a way to calc such lps, the easier way is thru iteration.
