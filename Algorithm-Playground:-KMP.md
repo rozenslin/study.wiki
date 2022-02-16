@@ -57,7 +57,9 @@ P:	AABA
 I found it will be much easier to prove in the math style instead of the brain-exploding 'real run case', so just like this:
 ## First to prove
 ```
-for subpattern P[0:j-1], len = j, if lps[j-1] =x, then it must be **P[0:x-1] == P[j-x:j-1]**
+for subpattern P[0:j-1], len = j;
+if lps[j-1] =x, then it must be 
+  P[0:x-1] == P[j-x:j-1]
 ```
 - suppose now the index to be matched in T is i and in P is j, aka **T[i] vs P[j]**
 - if now we need to reset j, either after finished match of failed match
