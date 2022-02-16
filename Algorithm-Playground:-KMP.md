@@ -86,8 +86,34 @@ We need to prove this way:
   * in the best case, **lps[i+1] = x+1** (and no more, or else the prefix size > suffix thus never matches)
   * to confirm this, 
     * from lps[i] = x, we have **P[0:x-1] == P[i+1-x:i]**
-    * from lps[i+1] = x+1, we have **P[0:x-1**:x] == **P[i+1-x:i**:i+1]
+    * from lps[i+1] = x+1, we have **P[0:x-1**:x] == **P[i+1-x:i**:i+1], let's mark them as **alpha vs beta**
     * so it's determined by **whether P[x] ?= P[i+1]**, aka, by **P[lps[i+1]-1] ?= p[i+1]**
   * now for that condition:
     * if equal, then great, we have lps[i+1] set, just go on
-    * if not
+    * if not, **alpha is P[0:x-1:x], beta is P[i+1-x:i:i+1], and beta actually is P[0:x-1:i+1]**
+    * so we need to locate a substring of alpha, with index as y, **such y will get us P[0:y-1] == P[...:x-1] to enable us to start from P[y] vs P[i+1] directly**
+    * as we already know, this is exactly the same case as **getting lps[x]**
+    * so the next best case must be lps[i+1] = lps[x] + 1, considering current lps[i+1] value, it's **lps[i+1] = lps[lps[i+1]-1] + 1**
+    * again, this is true or not is decided by current **P[lps[i+1]-1] ?= p[i+1]**
+ * so we can iterates until we reaches lps[i+1] == lps[i], thus cannot move on, then lps[i+1] must be 0.
+- the proved logic will be as:
+```go
+    lps := new [P.size()]int
+    // starts with 0, aka, for len=1, no way to jump, has to restart from P[0]
+    lps[0] = 0
+    for i:=0; i < P.size(); i++ {
+        // best case will be
+        lps[i+1] = lps[i] + 1
+        // checked by P[x] ?= P[i+1]
+        for lps[i+1] && P[lps[i+1]-1] != P[i+1] {
+            // next best case lps[x]+1
+            next := lps[lps[i+1]-1] + 1
+            // if already checked, no hope, just to 0
+            if lps[i+1] == next {
+                lps[i+1] = 0
+            } else {
+                lps[i+1] = next
+            }
+        }
+    }
+```
