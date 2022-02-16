@@ -32,6 +32,7 @@ P:	AABA
 - we will prove this later, now simply, for rematch case, for** current T[i], it does not need to go back, we just need to know the next starting point P[x]**
 - we store such 'starting point' of each pos/state in an array lps[n], so now we have to search logic as
 ``` go
+KMP_search:
    n := P.size()
    m := T.size()
    for j:=0, i:=0; i < m; i++ {
@@ -98,6 +99,7 @@ We need to prove this way:
  * so we can iterates until we reaches lps[i+1] == lps[i], thus cannot move on, then lps[i+1] must be 0.
 - the proved logic will be as:
 ```go
+build_lps:
     lps := new [P.size()]int
     // starts with 0, aka, for len=1, no way to jump, has to restart from P[0]
     lps[0] = 0
