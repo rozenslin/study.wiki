@@ -15,7 +15,7 @@ pattern : tino occurs at: 4,
 
 # Possible solutions
 * naive way, directly foreach the P1, P2, ... Pk against the foreach of T, so the time will be **O(n*m)**
-* better way, KMP which is linear for one matches one, so the time will be **O(k*m + n)**
+* better way, [KMP](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-KMP) which is linear for one matches one, so the time will be **O(k*m + n)**
 * this way, Aho-Corasick, will be even better, to have total timecost as **O(n+m+z)**, here z is the number of matches, so this costs only linear time even for very long T (big m)
 
 # The approach
