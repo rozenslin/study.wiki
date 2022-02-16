@@ -55,13 +55,15 @@ P:	AABA
 - by this, we can do the search in just **O(m)**, now we need to prove this and create the lps[]
 # Prove the method
 I found it will be much easier to prove in the math style instead of the brain-exploding 'real run case', so just like this:
+## _for subpattern P[0:j-1], len = j, if lps[j-1] =x, then it must be **P[0:x-1] == P[j-x:j-1]**_
 - suppose now the index to be matched in T is i and in P is j, aka **T[i] vs P[j]**
 - if now we need to reset j, either after finished match of failed match
-- as shown before we store/mark the jump target/index as **lps[j] = x **, now
+- as shown before we store/mark the jump target/index as **lps[j-1] = x **, note lps[j-1] means the '_next jump index for the subpattern P[0:j-1] (aka, for len = j)_', now
 - if we can start directly from **P[x] vs T[i]**, it must be
 -- I. before such step, last step, we already have **T[...:i-1] == P[0:j-1]**
 -- II. (we need to 'drift right') now for such step we must also have **T[...:i-1] == P[0:x-1]**
 -- simple drawing like:
 -- reason is simple, if either not, we cannot start from **P[x] vs T[i]**
 -- III. from I. II., since x <= j, we know **P[0:x-1] must be suffix of P[0:j-1]**
--- IV. thus it must be **P[0:x-1] == P[j+1-x:j]**
+-- IV. thus it must be **P[0:x-1] == P[j-x:j-1]**
+- So we have **P[0:x-1] == P[j-x:j-1]**, this is same for both cases, e.g., for 'start after finished a match', here **j will be just n**
