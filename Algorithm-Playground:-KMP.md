@@ -72,3 +72,22 @@ if lps[j-1] =x, then it must be
   * III. from I. II., since x <= j, we know **P[0:x-1] must be suffix of P[0:j-1]**
   * IV. thus it must be **P[0:x-1] == P[j-x:j-1]**
 - So we have **P[0:x-1] == P[j-x:j-1]**, this is same for both cases, e.g., for 'start after finished a match', here **j will be just n**
+- Here we got the way of **getting such x**, now we know **in such subpattern P[0:j-1], x is, the longest prefix before x matches the suffix**, hence the term of **longest prefix and suffix, aka lps, the array name**
+## Second to prove and calc
+Now we prove the **lps way will work, and how to get such lps array for total P string**.
+
+Then we need a way to calc such lps, the easier way is thru iteration.
+We need to prove this way:
+```
+   suppose we have initial value of lps[0] and lps[1] set;
+   we can always get lps[i+1] from the existing lps[i], lps[i-1]... values
+```
+- suppose we have lps[i] = x, now to get lps[i+1], we may
+  * in the best case, **lps[i+1] = x+1** (and no more, or else the prefix size > suffix thus never matches)
+  * to confirm this, 
+    * from lps[i] = x, we have **P[0:x-1] == P[i+1-x:i]**
+    * from lps[i+1] = x+1, we have **P[0:x-1**:x] == **P[i+1-x:i**:i+1]
+    * so it's determined by **whether P[x] ?= P[i+1]**, aka, by **P[lps[i+1]-1] ?= p[i+1]**
+  * now for that condition:
+    * if equal, then great, we have lps[i+1] set, just go on
+    * if not
