@@ -1,5 +1,6 @@
 Personal study wiki for the notes of Open Source projects/tools.
 Finished ones:
+* [Algorithm Playground](https://github.com/rozenslin/study/wiki/Algorithm-Playground)
 * Demystify Certificate stuff for SSL HTTPS
 * Kerberos outline
 * OpenSSH SSO thru Kerberos
