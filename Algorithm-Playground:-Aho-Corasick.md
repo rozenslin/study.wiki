@@ -9,7 +9,7 @@ pattern : no occurs at: 4,
 pattern : tin occurs at: 3,
 pattern : tino occurs at: 4,
 ```
-# Background knowledge of 'automata' (helpful but not requisite to understand such algorithm) : [https://www.cambridge.org/core/books/abs/finitestate-techniques/ahocorasick-algorithm/A12DB330C6EED71290F8F32A10207AF9](Cambridge book - Aho)
+# Background knowledge of 'automata' (helpful but not requisite to understand such algorithm) : [Cambridge book - Automata](https://www.cambridge.org/core/books/abs/finitestate-techniques/ahocorasick-algorithm/A12DB330C6EED71290F8F32A10207AF9)
 # The Problem
 * given a list of patterns (P1, P2, ... Pk), with total length = **n**
 * now search and list all matches of patterns in the input string T which has length = **m**, with small timecost, running result as prev. shows.
