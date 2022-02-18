@@ -41,8 +41,10 @@ struct Node {
 Time cost is **O(n)**, basic logic is:
 ``` go
 root := new Node
-cur := root 
+
 foreach [i, str] in patterns {
+    // note each pattern starts from the root!!
+    cur := root
     foreach ch in str {
        // if found such char in trie, follow it
        if cur.child[ch].exists {
@@ -93,6 +95,7 @@ foreach [i, str] in patterns {
         q.pop()
 
         foreach [ch, node] in cur.child {
+            // note each child shall check from parent/parent.suffix
             tmp := cur.suffix
             while tmp != root && tmp.child[ch].not exists {
                 tmp = tmp.suffix
@@ -132,7 +135,7 @@ Even with suffix, we still have another problem of
         }
 
         // set the output itself
-        if cur.suffix.inde >= 0 {
+        if cur.suffix.index >= 0 {
             cur.output = cur.suffix
         } else {
             cur.output = cur.suffix.output
@@ -180,11 +183,11 @@ Basically, the linear search logic will be just
        }
         
        // if not found, follow the suffix
+       cur = cur.suffix
        while cur != root && cur.child[ch].not exists {
            cur = cur.suffix
        }
 
-       // 
        if cur.child[ch].exists {
          --i // need to check current char again in new node
        }
