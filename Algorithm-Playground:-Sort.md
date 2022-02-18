@@ -27,7 +27,7 @@ Given an int array[], get it sorted.
       pivot := arr[high]
       // now go thru the arr[low: high-1], use 'i' as the 'largest smaller item index'
       i := low-1 
-      // anytime we found item <= pivot, smaller number (=i-low) increments, thus just i++,
+      // anytime we found item <= pivot, smaller number (=i-low+1) increments, thus just i++,
       // and we must ensure arr[low, i] be all smaller ones,
       // so simply, just swap (the found, arr[i])
       for j:= 0; j < high; j++ {
@@ -45,3 +45,5 @@ Given an int array[], get it sorted.
       return i
    }
 ```
+* the tricky part is that 'i', explained in comments, just remember (i-low+1) is the number of found smaller ones
+## timecost, averagely, O(nLOGn)
