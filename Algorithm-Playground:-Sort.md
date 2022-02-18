@@ -25,11 +25,13 @@ Given an int array[], get it sorted.
    partition(int[] arr, int low, int high) int {
       // select a pivot, here the ending one
       pivot := arr[high]
-      // now go thru the arr[low: high-1], use 'i' as the 'largest smaller item index'
+      // now go thru the arr[low: high-1], use 'i' as the 'largest smaller item index', 
+      // thus x == (i-low+1) == number of found smaller ones, and we have to put them at arr[low:i]
+      // anytime we found item <= pivot, x increments, thus just i++,
+      // and we must put the new found one to arr[new i]
+      // so simply, just swap (it, arr[i])
       i := low-1 
-      // anytime we found item <= pivot, smaller number (=i-low+1) increments, thus just i++,
-      // and we must ensure arr[low, i] be all smaller ones,
-      // so simply, just swap (the found, arr[i])
+      
       for j:= 0; j < high; j++ {
           if arr[j] <= pivot {
              i++
@@ -37,11 +39,11 @@ Given an int array[], get it sorted.
              swap(arr[i], arr[j])
           }
       }
-      // now we have (i-low) items of smaller ones, and all there
+      // now we have all smaller ones in arr[low, i],
       // last step is add pivot one as next one after this and before 'bigger ones'
       i++
       swap(arr[i], arr[high])
-      // now i is the index of the pivot one
+      // now i is the partition index
       return i
    }
 ```
