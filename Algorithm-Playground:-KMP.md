@@ -106,7 +106,7 @@ build_lps:
     lps := new [P.size()]int
     // starts with 0, aka, for len=1, no way to jump, has to restart from P[0]
     lps[0] = 0
-    for i:=0; i < P.size(); i++ {
+    for i:=0; i < P.size()-1; i++ {
         // best case will be
         lps[i+1] = lps[i] + 1
         // checked by P[x] ?= P[i+1]
