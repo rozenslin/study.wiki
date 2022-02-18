@@ -49,4 +49,4 @@ Given an int array[], get it sorted.
 * the tricky part is that 'i' in partition
 
 Explained in comments, just remember (i-low+1) is the number of found smaller ones, and all ones into arr[low, i]
-## timecost, averagely, **O(nLOGn)**
+## timecost: averagely, **O(nLOGn)**
