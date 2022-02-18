@@ -5,7 +5,7 @@ Given an int array[], get it sorted.
 ```
 # Quicksort
 ## major steps
-* nothing, just the codes
+& nothing, just the codes
 ``` go
    // do quick sort for array part [low:high]
    qs(int[] arr, int low, int high) {
@@ -19,9 +19,8 @@ Given an int array[], get it sorted.
        qs(arr, low, pi-1)
        qs(arr, pi+1, high)
    }
-```
-* so the key part is the partition, as
-``` go
+
+   // so the key part is the partition, as
    partition(int[] arr, int low, int high) int {
       // select a pivot, here the ending one
       pivot := arr[high]
@@ -47,5 +46,6 @@ Given an int array[], get it sorted.
       return i
    }
 ```
-* the tricky part is that 'i', explained in comments, just remember (i-low+1) is the number of found smaller ones
-## timecost, averagely, O(nLOGn)
+* the tricky part is that 'i' in partiton
+Explained in comments, just remember (i-low+1) is the number of found smaller ones, and all ones into arr[low, i]
+## timecost, averagely, **O(nLOGn)**
