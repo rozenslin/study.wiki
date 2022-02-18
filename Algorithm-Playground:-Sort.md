@@ -5,7 +5,7 @@ Given an int array[], get it sorted.
 ```
 # Quicksort
 ## major steps
-& nothing, just the codes
+* nothing, just the codes
 ``` go
    // do quick sort for array part [low:high]
    qs(int[] arr, int low, int high) {
