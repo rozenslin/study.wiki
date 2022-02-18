@@ -46,6 +46,7 @@ Given an int array[], get it sorted.
       return i
    }
 ```
-* the tricky part is that 'i' in partiton
+* the tricky part is that 'i' in partition
+
 Explained in comments, just remember (i-low+1) is the number of found smaller ones, and all ones into arr[low, i]
 ## timecost, averagely, **O(nLOGn)**
