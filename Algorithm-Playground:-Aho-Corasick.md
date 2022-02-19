@@ -1,5 +1,5 @@
 Aho-Corasick is a special algorithm for the 'multiple string patterns match in long text' problem
-# Full code at [aho.cpp](https://github.com/rozenslin/study/blob/main/cpp/aho.cpp)
+# Full code at [aho.cpp](https://github.com/rozenslin/study/blob/main/cpp/aho.cpp) or [aho.go](https://github.com/rozenslin/study/blob/main/gopher/src/rozen/aho/aho.go)
 Running example as:
 ```
 patterns: in, no, tin, tina, tino, sting,
