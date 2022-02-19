@@ -50,3 +50,11 @@ Given an int array[], get it sorted.
 
 Explained in comments, just remember (i-low+1) is the number of found smaller ones, and all ones into arr[low, i]
 ## timecost: averagely, **O(nLOGn)**
+Graph try:
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
