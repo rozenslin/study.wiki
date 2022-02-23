@@ -79,6 +79,7 @@ foreach [i, str] in patterns {
   * It must be current.(parent node).suffix.(child node) if that node has same char as current one's, or
   * It is current.(parent node).suffix.suffix...(child node) till that node has same char, or
   * Current char cannot be found in any place, so the suffix is root (has to restart from root)
+  * **Keypoint is to find the longest suffix of current node, we shall check the longest suffix of parent node, if not check suffix's suffix which is the second longest one, then again and again, until we found that path or not even till root**
   * The graph now as:
 ![](https://github.com/rozenslin/study/blob/main/images/aho2.png)
   * The logic is like (we need to do breadth-first-search for all nodes, thus thru a FIFO queue to traverse and handle all them):
