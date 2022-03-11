@@ -18,8 +18,8 @@ Now we have
 - one list of all roads/edges btwn the connected nodes/cities, including their distances
 
 Then
-- for each node, mark the 'distance' var is the 'shortest known distance to init node'
-- NodeA.dist == 0 of course, all others has INT_MAX as def
+- for each node, mark the 'distance' var as the 'shortest known distance to init node'
+- A.dist == 0 of course, all others has INT_MAX as def
 - in each run
 -- check the nodes list and pop out the node that has smallest dist var (as 'cur')
 -- check the roads list and find its connected nodes, update each one (as 'node') as:
