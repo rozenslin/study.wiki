@@ -21,12 +21,12 @@ Then
 - for each node, mark the 'distance' var as the 'shortest known distance to init node'
 - A.dist == 0 of course, all others has INT_MAX as def
 - in each run
--- check the nodes list and pop out the node that has smallest dist var (as 'cur')
--- check the roads list and find its connected nodes, update each one (as 'node') as:
---- check the value of road.dist + cur.dist,
---- if such value < node.dist, update the later with it, also set node.prev = cur, to save the path info for 'shortest path'
---- else do not update, it means that node already checked and has shorter dist/path than current one
---- this node.dist is **'the so far known shortest dist from 'node' to init node thru the cur node'**
+ - check the nodes list and pop out the node that has smallest dist var (as 'cur')
+ - check the roads list and find its connected nodes, update each one (as 'node') as:
+  - check the value of road.dist + cur.dist,
+  - if such value < node.dist, update the later with it, also set node.prev = cur, to save the path info for 'shortest path'
+  - else do not update, it means that node already checked and has shorter dist/path than current one
+  - this node.dist is **'the so far known shortest dist from 'node' to init node thru the cur node'**
 - go on till the all nodes in list checked, with each node has .dist value set
 
 Now we can get the shorted dist/path for each node to init node.
