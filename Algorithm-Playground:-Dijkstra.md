@@ -14,18 +14,19 @@ So the way is reversal:
 
 # Basic logic
 Now we have
-- one list/map of all cities/nodes/vertices
+- one list of all cities/nodes/vertices
 - one list of all roads/edges btwn the connected nodes/cities, including their distances
+
 Then
-- for each node, mark the 'distance' var is the 'shortest distance to init node'
-- initNode.dist == 0 of course, all others has INT_MAX value as def
+- for each node, mark the 'distance' var is the 'shortest known distance to init node'
+- NodeA.dist == 0 of course, all others has INT_MAX as def
 - in each run
--- check and get the node that has smallest dist var from nodes list, and pop out it.
--- check all roads and find current's connected nodes, update each one as:
+-- check the nodes list and pop out the node that has smallest dist var (as 'cur')
+-- check the roads list and find its connected nodes, update each one (as 'node') as:
 --- check the value of road.dist + cur.dist,
---- if such value < connected_node.dist, update the later with it
---- this will be **'the so far known shorted dist from such connected node to init node thru the current node'**
---- also setup a ptr to current node, to save the path info for 'shorted path'
-- go on till the all nodes in list checked, with each node has .dist value as shorted dist to init one
+--- if such value < node.dist, update the later with it, also set node.prev = cur, to save the path info for 'shortest path'
+--- else do not update, it means that node already checked and has shorter dist/path than current one
+--- this node.dist is **'the so far known shortest dist from 'node' to init node thru the cur node'**
+- go on till the all nodes in list checked, with each node has .dist value set
 
 Now we can get the shorted dist/path for each node to init node.
