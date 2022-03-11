@@ -7,11 +7,11 @@ Dijkstra is a typical one for the problem of:
 Codes in [dij.go](https://github.com/rozenslin/study/blob/main/gopher/src/rozen/dij/dij.go)
 # Basic idea
 ## The basic idea of Dijkstra is: 
-**if the path A->D is the shortest, and B->D is part of it, then B->D must also be the shorted (from B->D).**
+**if the path A->D is the shortest, and B->D is part of it, then B->D must also be the shortest (from B->D).**
 
 ## So the way is reversal:
 - start from A, find connected nodes with shortest dist
-- then go on from those nodes, and find their shorted dist to A
+- then go on from those nodes, and find their shortest dist to A
 - till we reach D, and have also the shortest dist and path to A
 
 # Basic logic
@@ -43,7 +43,7 @@ do_dij:
          foreach n := connected_nodes {
                  road := get_road(roads, node, n)
                  if node.dist + road.dist < n.dist {
-                    // update with shorted known dist from 'n' to init one, store the path info by prev ptr
+                    // update with shortest known dist from 'n' to init one, store the path info by prev ptr
                     n.dist = node.dist + road.dist
                     n.prev = node
                  }
@@ -57,7 +57,7 @@ print_path('x'):
         node = node.prev
     }
 ```
-## Now we can get the shorted dist/path for each node to init node.
+## Now we can get the shortest dist/path for each node to init node.
 
 # Time
 - suppose in real case, **E >> V**
