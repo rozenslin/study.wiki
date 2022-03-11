@@ -29,7 +29,34 @@ Codes in [dij.go](https://github.com/rozenslin/study/blob/main/gopher/src/rozen/
     - if such value < node.dist, update the later with it, also set node.prev = cur, to save the path info for 'shortest path'
     - else do not update, it means that node already checked and has shorter dist/path than current one
 - go on till the all nodes in list checked, with each node has .dist value set
+## Codes as
+``` go
+do_dij:
+   pq := add_nodes_into_min_prior_queue(nodes) {
+       // min prior by node.dist, means shortest dist val to init one
+       // init node.dist = 0, others = INT_MAX
+   }
 
+   while pq.size() {
+         node := pop_out_from_min_prior_queue(pq)
+         connected_nodes := get_connected_nodes(node, roads)
+         foreach n := connected_nodes {
+                 road := get_road(roads, node, n)
+                 if node.dist + road.dist < n.dist {
+                    // update with shorted known dist from 'n' to init one, store the path info by prev ptr
+                    n.dist = node.dist + road.dist
+                    n.prev = node
+                 }
+         }
+   }
+
+print_path('x'):
+    node := get_node('x', nodes)
+    while node.prev != nil {
+        print "current node is node.id, dist to init node is: node.dist"
+        node = node.prev
+    }
+```
 ## Now we can get the shorted dist/path for each node to init node.
 
 # Time
