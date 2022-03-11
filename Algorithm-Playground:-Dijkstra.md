@@ -3,6 +3,8 @@ Dijkstra is a typical one for the problem of:
 ``` 
 'In a map of several cities, find the shortest path from A to B'
 ```
+
+Codes in [dij.go](https://github.com/rozenslin/study/blob/main/gopher/src/rozen/dij/dij.go)
 # Basic idea
 ## The basic idea of Dijkstra is: 
 **if the path A->D is the shortest, and B->D is part of it, then B->D must also be the shorted (from B->D).**
