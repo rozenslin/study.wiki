@@ -1,5 +1,8 @@
 # Problem
-Dijkstra is a typical one for the problem of 'In a map of several cities, find the shortest path from A to B'
+Dijkstra is a typical one for the problem of:
+``` 
+'In a map of several cities, find the shortest path from A to B'
+```
 # Basic idea
 The basic idea of Dijkstra is: **if the path A->D is the shortest, and B->D is part of it, then B->D must also be the shorted (from B->D).**
 # Basic logic
