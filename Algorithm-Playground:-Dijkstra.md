@@ -49,7 +49,9 @@ do_dij:
                  }
          }
    }
-
+```
+## Now we can get the shortest dist/path for each node to init node.
+``` go
 print_path('x'):
     node := get_node('x', nodes)
     while node.prev != nil {
@@ -57,7 +59,6 @@ print_path('x'):
         node = node.prev
     }
 ```
-## Now we can get the shortest dist/path for each node to init node.
 
 # Time
 - suppose in real case, **E >> V**
