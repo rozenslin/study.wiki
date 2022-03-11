@@ -6,10 +6,11 @@ Dijkstra is a typical one for the problem of:
 # Basic idea
 The basic idea of Dijkstra is: 
 **if the path A->D is the shortest, and B->D is part of it, then B->D must also be the shorted (from B->D).**
+
 So the way is reversal:
-- start from A, update the connected nodes with shorted dist value to A, by the road info
-- then go on for unvisted node, udpate their connected nodes same way
-- thus go on and on we can always ensure we find the shortest path so far, till the end point D
+- start from A, find connected nodes with shortest dist
+- then go on from those nodes, and find their shorted dist to A
+- till we reach D, and have also the shortest dist and path to A
 
 # Basic logic
 Now we have
