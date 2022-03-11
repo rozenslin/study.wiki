@@ -14,8 +14,8 @@ So the way is reversal:
 
 # Basic logic
 Now we have
-- one list of all cities/nodes/vertices
-- one list of all roads/edges btwn the connected nodes/cities, including their distances
+- one list of all cities/nodes/vertices, **size = V**
+- one list of all roads/edges btwn the connected nodes/cities, including their distances, **size = E**
 
 Then
 - for each node, mark the 'node.dist' var as the **'so far known shortest distance to init node'**
