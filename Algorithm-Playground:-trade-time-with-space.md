@@ -46,5 +46,41 @@ now we want the sum of all such max-min values.
 ```
   - Now in total, X == a[i]*left[i]*right[i], specially, only one side shall include the >= ones, to avoid dup
 ## Use same way, we can get the 'sum of the max of all continuous subarrays'
-## Back to original questions, 'sum of max-min of all' is just same as 'sum of all max' - 'sum of all min', you got it!
+## Back to original questions
+- 'sum of max-min of all' is just same as 'sum of all max' - 'sum of all min', you got it!
+- codes will be like 
+``` go
+    func get_sum_max_minus_min_for_all_subarrays([]int arr) int {
+        n := len(arr)
+
+        s1 := new(Stack)
+        s2 := new(Stack)
+
+        // num of contiuous items left and > arr[i]
+        lmin := make([]int, n)
+        // num of contiuous items right and >= arr[i]
+        rmin := make([]int, n)
+        // num of contiuous items left and < arr[i]
+        lmax := make([]int, n)
+        // num of contiuous items left and <= arr[i]
+        rmax := make([]int, n)
+
+        for i := 0,n-1 {
+            // generate lmin[] with help of s1 stack
+            // generate lmax[] with help of s2 stack
+        }
+
+        for i := n-1,0 {
+            // generate rmin[] with help of s1 stack
+            // generate rmax[] with help of s2 stack
+        }
+
+        result := 0
+        for i := 0,n-1 {
+            result += arr[i]*lmax[i]*rmax[i] - arr[i]*lmin[i]*rmin[i]
+        }
+
+        return result
+    }
+```
 
