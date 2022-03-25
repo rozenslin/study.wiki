@@ -23,24 +23,26 @@ now we want the sum of all such max-min values.
   - left[i] means the number of items left of i and bigger than a[i], and continuously, thus right[i] means right side bigger ones
   - specially, to calc the value of left[i], we need to use a stack as:
 ``` go 
-type Item struct {
-   value int // value of arr[] item
-   count int // count of left-starting subarrays that contains such item as min
-}
+    type Item struct {
+       value int // value of arr[] item
+       count int // count of left-starting subarrays that contains such item as min
+    }
 
-s := new(Stack)
-for i := 0; i < len(array); i++ {
-   // each item has at least 1 (self) subarry
-   count := 1
-   for !s.empty() && s.top.value > arr[i] {
-       // found bigger left ones, and continuous, pop out, and add the count, till we found smaller or ends
-       count += s.top.count
-       s.pop()
-   }
-   // now add this into the stack for next item to check
-   item := &Item{arr[i], count}
-   s.push(item)
-}
+    s := new(Stack)
+    for i := 0; i < len(array); i++ {
+       // each item has at least 1 (self) subarry
+       count := 1
+       for !s.empty() && s.top.value > arr[i] {
+           // found bigger left ones, and continuous, pop out, and add the count, till we found smaller or ends
+           // Note all popped ones are continuously on the left,
+           // such as for '3, 2, 1' when checking for '1', first '2' popped, count added, then 3...
+           count += s.top.count
+           s.pop()
+       }
+       // now add this into the stack for next item to check
+       item := &Item{arr[i], count}
+       s.push(item)
+    }
 ```
   - Now in total, X == a[i]*left[i]*right[i], specially, only one side shall include the >= ones, to avoid dup
 ## Use same way, we can get the 'sum of the max of all continuous subarrays'
