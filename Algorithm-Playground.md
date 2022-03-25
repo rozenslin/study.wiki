@@ -2,7 +2,7 @@ So far I have:
 * [O(n+m+z) for Aho-Corasick](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick)
 * [O(n+m) for KMP](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-KMP)
 * [O(ELogV) for Dijkstra](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Dijkstra)
-* [Common trade-time-with-space tricks](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-trade-time-with-space)
+* [O(n) expected! Common trade-time-with-space tricks](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-trade-time-with-space)
 
 TO DO List:
 - btree
