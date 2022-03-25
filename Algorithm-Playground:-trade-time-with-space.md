@@ -14,14 +14,14 @@ now we want the sum of all such max-min values.
 ## First, ignore the brute force one...
 ## Now split the question as 'how about just the sum of min of the subarrays'
 - For each item in arr, aka a[i]
- - we can find all subarrays that contains it and has it as min
- - if total number of such subarr is f[i]
- - then sum off all the f[i]*a[i] will get the value we want
+  - we can find all subarrays that contains it and has it as min
+  - if total number of such subarr is f[i]
+  - then sum off all the f[i]*a[i] will get the value we want
 - Now split this as:
--- The subarrays must be either 'the one starts with the item continuously left of i', or 'the ones starts withs such i'
--- So we add two new aux. array for it, left[] and right[]
--- left[i] means the number of items left of i and bigger than a[i], and continuously, thus right[i] means right side bigger ones
--- specially, to calc the value of left[i], we need to use a stack as:
+  - The subarrays must be either 'the one starts with the item continuously left of i', or 'the ones starts withs such i'
+  - So we add two new aux. array for it, left[] and right[]
+  - left[i] means the number of items left of i and bigger than a[i], and continuously, thus right[i] means right side bigger ones
+  - specially, to calc the value of left[i], we need to use a stack as:
 ``` go 
 type Item struct {
    value int // value of arr[] item
@@ -42,7 +42,7 @@ for i := 0; i < len(array); i++ {
    s.push(item)
 }
 ```
--- Now in total, X == a[i]*left[i]*right[i], specially, only one side shall include the >= ones, to avoid dup
+  - Now in total, X == a[i]*left[i]*right[i], specially, only one side shall include the >= ones, to avoid dup
 ## Use same way, we can get the 'sum of the max of all continuous subarrays'
 ## Back to original questions, 'sum of max-min of all' is just same as 'sum of all max' - 'sum of all min', you got it!
 
