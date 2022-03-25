@@ -12,7 +12,10 @@ now we want the sum of all such max-min values.
 # Solution
 ## First, ignore the brute force one...
 ## Now split the question as 'how about just the sum of min of the subarrays'
-- For each item in arr, aka a[i], we can find all subarrays that contains it, if total number is x, then arr[i]*x == X is the sum of all the subarrays that has min == a[i], add up for whole array will get the value we want
+- For each item in arr, aka a[i]
+-- we can find all subarrays that contains it and has it as min
+-- if total number of such subarr is f[i]
+-- then sum off all the f[i]*a[i] will get the value we want
 - Now split this as:
 -- The subarrays must be either 'the one starts with the item continuously left of i', or 'the ones starts withs such i'
 -- So we add two new aux. array for it, left[] and right[]
