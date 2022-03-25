@@ -12,5 +12,33 @@ This question is shown in AWS OA as: 'max parcel imbalance value'
 # Solution
 ## First, ignore the brute force one...
 ## Now split the question as 'how about just the sum of min of the subarrays'
-### It can be figured out as
-#### 
+- For each item in arr, aka a[i], we can find all subarrays that contains it, if total number is x, then arr[i]*x == X is the sum of all the subarrays that has min == a[i], add up for whole array will get the value we want
+- Now split this as:
+-- The subarrays must be either 'the one starts with the item continuously left of i', or 'the ones starts withs such i'
+-- So we add two new aux. array for it, left[] and right[]
+-- left[i] means the number of items left of i and bigger than a[i], and continuously, thus right[i] means right side bigger ones
+-- specially, to calc the value of left[i], we need to use a stack as:
+``` go 
+type Item struct {
+   value int // value of arr[] item
+   count int // count of left-starting subarrays that contains such item as min
+}
+
+s := new(Stack)
+for i := 0; i < len(array); i++ {
+   // each item has at least 1 (self) subarry
+   count := 1
+   for s.top.value > arr[i] {
+       // found bigger left ones, and continuous, pop out, and add the count, till we found smaller or ends
+       count +=. s.top.count
+       s.pop()
+   }
+   // now add this into the stack for next item to check
+   item := &Item{arr[i], count}
+   s.push(item)
+}
+```
+-- Now in total, X == a[i]*left[i]*right[i], specially, only one side shall include the >= ones, to avoid dup
+## Use same way, we can get the 'sum of the max of all continuous subarrays'
+## Back to original questions, 'sum of max-min of all' is just same as 'sum of all max' - 'sum of all min', you got it!
+
