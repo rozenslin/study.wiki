@@ -7,7 +7,7 @@ For example, do get the tricky operation result from an int array, either:
 # Example
 **This question is shown in AWS OA as: 'max parcel imbalance value'**
 ```
-Given and int array, for all its possible continuous subarrays, each has a min and a max value, thus a max-min value,
+Given an int array, for all its possible continuous subarrays, each has a min and a max value, thus a max-min value,
 now we want the sum of all such max-min values.
 ```
 # Solution
