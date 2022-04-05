@@ -83,5 +83,5 @@ now we want the sum of all such max-min values.
         return result
     }
 ```
-## So, with help of 4 new arrays and 2 stacks, we can get result in
-## **linear time as O(3n) == O(N)**
+So, with help of 4 new arrays and 2 stacks, we can get result in linear time as
+## **O(3n) == O(N)**
