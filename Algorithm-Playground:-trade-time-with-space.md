@@ -35,7 +35,7 @@ now we want the sum of all such max-min values.
        for !s.empty() && s.top.value > arr[i] {
            // found bigger left ones, and continuous, pop out, and add the count, till we found smaller or ends
            // Note all popped ones are continuously on the left,
-           // such as for '3, 2, 1' when checking for '1', first '2' popped, count added, then 3...
+           // such as for '2, 3, 1' when checking for '1', first '3' popped, count added, then 2...
            count += s.top.count
            s.pop()
        }
