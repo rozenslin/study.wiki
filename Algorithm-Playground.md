@@ -1,4 +1,5 @@
 So far I have:
+* [A small yet elegant xor question](https://github.com/rozenslin/study/wiki/A-small-and-elegant-xor-question)
 * [O(n+m+z) for Aho-Corasick](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Aho-Corasick)
 * [O(n+m) for KMP](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-KMP)
 * [O(ELogV) for Dijkstra](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Dijkstra)
