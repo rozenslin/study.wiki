@@ -20,7 +20,7 @@ Example, for '1011', substrs are '1, 0, 1, 1, 10, 101, 1011, 01, 011, 11', so fi
     * specially, 'why such 1 cannot be at bit2'? the answer is 'no such substr containing such 1 can make it'..., if you suppose '01' for this, such '01' is at bit0+bit1, no way for this 1 at bit2...
 * So in conclusion, we have this: **if s[i] == '1'; then count[0]...,count[n-i-1] = i+1;**
 * Simply remember this as:
-* _'how many digits on left of such 1 digit determine the value; how many digits on right of it determines the largest index for such value' _ we can ensure this for every char in such string.
+* _'how many digits on left of such 1 digit determine the value; how many digits on right of it determines the largest index for such value'_ we can ensure this for every char in such string.
 * Then we have this:
 ``` go
     // binary string, 
