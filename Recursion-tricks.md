@@ -86,11 +86,10 @@ func get_depsum(item interface{}, sum *int, depth int) {
 
     case []interface{}:
         // got the array, increase the depth and go into array
-        depth++
 
         s := item.([]interface{})
         for _, v := range s {
-            get_depsum(v, sum, depth)
+            get_depsum(v, sum, depth+1)
         }
 
     default:
