@@ -1,4 +1,5 @@
-# Binary tree is a common data struct to do sort/search/store work.
+# What's btree
+Binary tree is a common data struct to do sort/search/store work.
 (No interest for the types/defs here for the btrees)
 # Operations for btrees
 ## Build, build the btree from an int array, it's all about recursion...
