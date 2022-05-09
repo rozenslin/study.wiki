@@ -22,7 +22,7 @@ Then recursion is the answer!
 ```
 given string s := 'a1B2', output str arr as {"a1b2, a1B2, A1B2, A1b2"} (permutation of the letters)
 ```
-  * thinking: foreach the char to check/alter/generate a string: 1. foreach char: split 2. check and alter for all: same func upon 3. when hit end, gen the final str: end point, so we have a recursion:
+  **  thinking: foreach the char to check/alter/generate a string: 1. foreach char: split 2. check and alter for all: same func upon 3. when hit end, gen the final str: end point, so we have a recursion:
 ``` go
 // here the func is upon substr of current str
 // it also has the endpoint when i==len-1
