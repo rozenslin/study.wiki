@@ -55,7 +55,7 @@ func insert(arr []int, node *Node, i int) *Node {
     return node
 }
 ```
-## Traverse, 3 types, all recursion...
+## Traverse, all with recursion or queue or stack
 * inorder: left->root->right
    * code as:
 ``` go
@@ -92,5 +92,39 @@ func traverse(node *Node, v int, q *list.List) *Node {
     }
 
     return nil
+}
+```
+* Breadth-first-search, bfs, just use FIFO queue to traverse it
+* DFS, meanwhile, just use LIFO stack to do
+* tricky traverse: 'output btree in levels, yet reversed order': just use queue to get each level, then add each reversely into stack...
+## Invert and revert, using recursion/queue/stack
+* invert for left and right, just recursion: for each node, invert left subtree; invert right subtree; then swap left and right links
+* revert, specially revert to specific node
+  * based on the prev 'traverse to specific node', we have a queue for the path
+  * we don't need to 'physically' revert each node, just need to revert their stored values
+  * by just go thru the queue and store vals into an arr
+  * then just go thru queue in reverted order, and apply the store vals... 
+  * codes like
+``` go
+func do_reverse(root *Node, v int) {
+    q := list.New()
+    traverse(root, 5, q)
+    // get the path contents for reverse use
+    contents := new([]int)
+    // value from end/target to root
+    for i := q.Front(); i != nil; i = i.Next() {
+        val := i.Value.(*Node).val
+        *contents = append(*contents, val)
+    }
+    i := 0
+    for q.Len() != 0 {
+        b := q.Back()
+        q.Remove(b)
+        n := b.Value.(*Node)
+        // reverse the node vals
+        n.val = (*contents)[i]
+        i++
+        // fmt.Printf("node addr: %p, val:%d, left: %p, right: %p\n", n, n.val, n.left, n.right)
+    }
 }
 ```
