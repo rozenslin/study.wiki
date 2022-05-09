@@ -22,7 +22,7 @@ Examples:
 ```
 given string s := 'a1B2', output str arr as {"a1b2, a1B2, A1B2, A1b2"} (permutation of the letters)
 ```
-  * thinking: foreach the char to check/alter/generate a string: 1. foreach char: split 2. check and alter for all: same func upon 3. when hit end, gen the final str: end point, so we have a recursion:
+   * thinking: foreach the char to check/alter/generate a string: 1. foreach char: split 2. check and alter for all: same func upon 3. when hit end, gen the final str: end point, so we have a recursion:
 ``` go
 // here the func is upon substr of current str
 // it also has the endpoint when i==len-1
@@ -56,9 +56,9 @@ given nested int arry: [1, [2,4], [3,[5]]],
 output Depth-sum (sum of value*depth) as : 
 1*1 + 2*2 + 4*2 + 3*2 + 5*3 = 34
 ```
-   * thinking: foreach the arr for each item, needs to do same func upon each, if arry: foreach them for same func; if int, hit one value, calc the val*depth and add up to sum
-   * so recursion: we need to share the sum, and keep the level flag of 'depth'
-   * codes like
+    * thinking: foreach the arr for each item, needs to do same func upon each, if arry: foreach them for same func; if int, hit one value, calc the val*depth and add up to sum
+    * so recursion: we need to share the sum, and keep the level flag of 'depth'
+    * codes like
 ``` go
     // using interface{} as auto type
     arr := []interface{} {
