@@ -128,3 +128,25 @@ func do_reverse(root *Node, v int) {
     }
 }
 ```
+# Usage
+## Sort the btree
+* based on the prev 'bld the btree by indorder left<root<=right' way
+* the sort will be just a simple inorder traverse to store the got values
+* logic as: sort left; get root; then sort right, the key is to **store/share the result arr/index for all recursion**
+* codes as
+``` go
+// sort by in-order traverse
+// i as shared index
+// arr as shared result arr
+func sort(node *Node, arr []int, i *int) {
+    if node != nil {
+        // do left
+        sort(node.left, arr, i)
+        // left done, now root
+        arr[*i] = node.val
+        *i++
+        // now right
+        sort(node.right, arr, i)
+    }
+}
+```
