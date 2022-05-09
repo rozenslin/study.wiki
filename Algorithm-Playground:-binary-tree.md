@@ -150,3 +150,51 @@ func sort(node *Node, arr []int, i *int) {
     }
 }
 ```
+## Heap sort
+* heap is a special hierarchical data type (compared to stack which is linear) based on complete btree
+* first, build the arr into heap, logic is 'make root as largest among left/root/right, and do this in all subtrees',
+* in such way, **can have a heap yet without any new data space, all still in the array**.
+* code as:
+``` go
+    for i := len(arr)/2 - 1; i >= 0; i-- {
+        heapify(arr, i, len(arr))
+    }
+
+// make root the largest in current heap/tree
+func heapify(arr []int, root int, n int) {
+    // complete btree index of left/right from root index
+    l := 2*root + 1
+    r := 2*root + 2
+    largest := root
+
+    if l < n && arr[l] > arr[largest] {
+        largest = l
+    }
+    if r < n && arr[r] > arr[largest] {
+        largest = r
+    }
+
+    if largest != root {
+        swap(&arr[largest], &arr[root])
+
+        // update subtree
+        heapify(arr, largest, n)
+    }
+}
+```
+* now to do sort, the logic is
+  * get the root as current largest one, swap to end to store it, then re-heapify the remained ones, and go on
+  * finally we have the sorted (ASC) arr
+  * codes as:
+``` go
+    // do sort, get the cur root as largest, then re-heapify, and go on
+    for i := len(arr)-1; i > 0; i-- {
+        // top to end, asc
+        swap(&arr[0], &arr[i])
+
+        // re-heapify from beginning
+        heapify(arr, 0, i)
+    }
+```
+# Time and Space
+Overal, the binary tree search time is as O(nLogN), heap sort is same, plus advancement as saving of space (logic tree not real noded tree)
