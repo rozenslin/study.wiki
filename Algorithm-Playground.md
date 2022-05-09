@@ -5,6 +5,7 @@ So far I have:
 * [O(ELogV) for Dijkstra](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-Dijkstra)
 * [O(n) expected! Common trade-time-with-space tricks](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-trade-time-with-space)
 * [Binary trees](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-binary-tree)
+* [Recursion! Recursion!](https://github.com/rozenslin/study/wiki/Recursion-tricks)
 
 TO DO List:
 - redblack
