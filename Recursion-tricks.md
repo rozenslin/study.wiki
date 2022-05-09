@@ -56,9 +56,9 @@ given nested int arry: [1, [2,4], [3,[5]]],
 output Depth-sum (sum of value*depth) as : 
 1*1 + 2*2 + 4*2 + 3*2 + 5*3 = 34
 ```
-    * thinking: foreach the arr for each item, needs to do same func upon each, if arry: foreach them for same func; if int, hit one value, calc the val*depth and add up to sum
-    * so recursion: we need to share the sum, and keep the level flag of 'depth'
-    * codes like
+   * thinking: foreach the arr for each item, needs to do same func upon each, if arry: foreach them for same func; if int, hit one value, calc the val*depth and add up to sum
+   * so recursion: we need to share the sum, and keep the level flag of 'depth'
+   * codes like
 ``` go
     // using interface{} as auto type
     arr := []interface{} {
