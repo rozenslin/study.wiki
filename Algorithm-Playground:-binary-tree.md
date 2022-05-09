@@ -198,3 +198,4 @@ func heapify(arr []int, root int, n int) {
 ```
 # Time and Space
 Overal, the binary tree search time is as O(nLogN), heap sort is same, plus advancement as saving of space (logic tree not real noded tree)
+# Improvement: TBD red-black tree: a balanced btree...
