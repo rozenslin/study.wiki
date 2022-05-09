@@ -97,4 +97,5 @@ func get_depsum(item interface{}, sum *int, depth int) {
         fmt.Errorf("unknown item got, type: %T, value: %V\n", item, item)
     }
 }
+```
 * other cases: all binary tree stuff (do root, do left, do right for same func)
