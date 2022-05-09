@@ -43,9 +43,9 @@ Example, for '1011', substrs are '1, 0, 1, 1, 10, 101, 1011, 01, 011, 11', so fi
     // for s[3],           count[] as {8, 4, 1, 0}
 ```
 * one more problem is current code is not linear, we can improve it as
-** for each s[i]=='1'; c[0]...c[n-i-1] += i+1; so the last one is **c[n-i-1]=i+1**, this is unique for each s[i] and **will not overlap with others** (such as s[0] has c[3]=1, s[2], s[3] values will not touch c[3])
-** then we can just store only **the last one in c[] for each s[x] check**, this will keep check logic linear, only single loop
-** now we can do another loop to **add back for c[], because each c[i] must have also the value of c[i+1]...c[n-1]**, still linear yet got our result.
+    * for each s[i]=='1'; c[0]...c[n-i-1] += i+1; so the last one is **c[n-i-1]=i+1**, this is unique for each s[i] and **will not overlap with others** (such as s[0] has c[3]=1, s[2], s[3] values will not touch c[3])
+    * then we can just store only **the last one in c[] for each s[x] check**, this will keep check logic linear, only single loop
+    * now we can do another loop to **add back for c[], because each c[i] must have also the value of c[i+1]...c[n-1]**, still linear yet got our result.
 * improved code as:
 ``` go
     // binary string, 
@@ -83,3 +83,4 @@ Example, for '1011', substrs are '1, 0, 1, 1, 10, 101, 1011, 01, 011, 11', so fi
     fmt.Println(c)
     fmt.Printf("final ans: %d\n", ans)
 ```
+As it shows, a small xor question, and really elegant!
