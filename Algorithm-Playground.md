@@ -7,7 +7,6 @@ So far I have:
 * [Binary trees](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-binary-tree)
 
 TO DO List:
-- btree (build, traverse, heap, for search, for sorting, invert, revert...)
 - redblack
 
 Why this?
