@@ -6,7 +6,7 @@ So far I have:
 * [O(n) expected! Common trade-time-with-space tricks](https://github.com/rozenslin/study/wiki/Algorithm-Playground:-trade-time-with-space)
 
 TO DO List:
-- btree (build, traverse, for search, for sorting, invert...)
+- btree (build, traverse, heap, for search, for sorting, invert, revert...)
 - redblack
 
 Why this?
