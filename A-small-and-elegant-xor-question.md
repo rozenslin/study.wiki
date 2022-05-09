@@ -16,9 +16,9 @@ Example, for '1011', substrs are '1, 0, 1, 1, 10, 101, 1011, 01, 011, 11', so fi
   * now let's check s[i=2] == '1'
     * first it can be at bit 0, all possible substrs as '**1**, 0**1**, 10**1**', (note the bold is the 1 we're checking), simply, this digit + all left ones, so in total **k=i+1** substrings/occurences, we have **count[0] = i+1 = 3**
     * also it can be at bit 1, substrs as '**1**1, 0**1**1, 10**1**1', simply the bit0 substrs + 1 digit from right side, also in total, **count[1] = i+1**
-    * go on and on, suppose last one is count[m] = i+1, such m is decided by '_is there still digits available at right side, to make such digit go left?_', thus we have the final one as **count[n-i-1] = count[1] = i+1 =3 **
+    * go on and on, suppose last one is count[m] = i+1, such m is decided by '_is there still digits available at right side, to make such digit go left?_', thus we have the final one as **count[n-i-1] = count[1] = i+1**
     * specially, 'why such 1 cannot be at bit2'? the answer is 'no such substr containing such 1 can make it'..., if you suppose '01' for this, such '01' is at bit0+bit1, no way for this 1 at bit2...
-* So in conclusion, we have this: ** if s[i] == '1'; then count[0]...,count[n-i-1] = i+1; **
+* So in conclusion, we have this: **if s[i] == '1'; then count[0]...,count[n-i-1] = i+1;**
 * Simply remember this as:
 * _'how many digits on left of such 1 digit determine the value; how many digits on right of it determines the largest index for such value' _ we can ensure this for every char in such string.
 * Then we have this:
