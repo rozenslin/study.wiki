@@ -42,3 +42,44 @@ Example, for '1011', substrs are '1, 0, 1, 1, 10, 101, 1011, 01, 011, 11', so fi
     // for s[2],  now have count[] as {4, 4, 1, 1}
     // for s[3],           count[] as {8, 4, 1, 0}
 ```
+* one more problem is current code is not linear, we can improve it as
+** for each s[i]=='1'; c[0]...c[n-i-1] += i+1; so the last one is **c[n-i-1]=i+1**, this is unique for each s[i] and **will not overlap with others** (such as s[0] has c[3]=1, s[2], s[3] values will not touch c[3])
+** then we can just store only **the last one in c[] for each s[x] check**, this will keep check logic linear, only single loop
+** now we can do another loop to **add back for c[], because each c[i] must have also the value of c[i+1]...c[n-1]**, still linear yet got our result.
+* improved code as:
+``` go
+    // binary string, 
+    s := "1011"
+    n := len(s)
+    // arr for final count of '1' existing on each bit
+    c := make([]int, n)
+
+    for i := 0; i < n; i++ {
+        if s[i] == '1' {
+            // means c[0] ... c[n-i-1] must be i+1, here keep only the last one
+            // not overlapping for each check
+            c[n-i-1] = i+1
+        }
+    }
+    // now each c[i]=x means all left ones must have such value too, so
+    // one more loop to add back
+    for i := n-2; i>=0; i--{
+        c[i] += c[i+1]
+    }
+    
+    // now we have final count arr c[], calc the final value
+        // gen output
+    ans, power := uint64(0), uint64(1)
+    for i := 0; i < n; i++ {
+        if c[i]%2 != 0 {
+            ans += power
+        }
+
+        power *= 2
+    }
+    ans %= MOD
+    fmt.Printf("bin str: %s\n", s)
+    fmt.Println("count arr:")
+    fmt.Println(c)
+    fmt.Printf("final ans: %d\n", ans)
+```
