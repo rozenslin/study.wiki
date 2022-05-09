@@ -33,8 +33,12 @@ Example, for '1011', substrs are '1, 0, 1, 1, 10, 101, 1011, 01, 011, 11', so fi
         if s[i] == '1' {
             // means c[0] ... c[n-i-1] must be i+1
             for j := 0; j <= n-i-1; j++ {
-                c[j] = i+1
+                c[j] += i+1
             }
         }
     }
+    // so for s[0]: we got count[] as {1, 1, 1, 1}
+    //    for s[1]:    count [] unchanged
+    // for s[2],  now have count[] as {4, 4, 1, 1}
+    // for s[3],           count[] as {8, 4, 1, 0}
 ```
