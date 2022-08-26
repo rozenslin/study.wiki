@@ -47,3 +47,33 @@ curl  -b ./cookie.jar.pre -c ./cookie.jar.auth $HDRS -d @auth.payload $SERVER/Au
 # do API calling
 curl -v -x $PROXY -b ./cookie.jar.auth $HDRS  -d "$(gen_post_data)" $SERVER/API -o ./calling.out
 ```
+
+Powershell one:
+```
+$r = Get-Content .\api.payload -ReadCount 0 -Raw | `
+iwr https://URL/API  `
+    -Method 'POST' `
+    -Proxy 'http://...:...' `
+    -Headers @{'Content-Type' = 'application/json'; 'X-headers' = '1'; 'X-adg' = 'avbct'; 'X-TZOFF' = '480'}
+
+
+echo Status:$r.StatusCode
+echo Content:$r.RawContent
+echo "`nContent fmted:`t"
+echo $r.Content | python -m json.tool
+```
+payload file:
+```
+{
+  "Version": "123",
+  "Suffix": "",
+  "OperatingSystem": "rhel_7_9_generic",
+  "Overwrite": true,
+  "Owner": "",
+  "Settings": {
+    "Name": "aaa",
+    "Class": "Unix",
+    "SessionType": "openSsh"
+  }
+}
+```
