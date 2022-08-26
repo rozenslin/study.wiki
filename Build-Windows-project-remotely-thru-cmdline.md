@@ -23,7 +23,7 @@ popd
 
 
 set-item -force -path "ENV:GOROOT" -value "C:\Go"
-set-item -force -path "ENV:GOPATH" -value "C:\den\depot2\Cloud\Agent"
+set-item -force -path "ENV:GOPATH" -value "C:\proj/path"
 
 set-item -force -path "ENV:Path" -value (".;" + $Env:GOROOT + "\bin;" + $Env:GOPATH + "\bin;" + $Env:Path)
 set-item -force -path "ENV:Path" -value ($Env:Path + ";C:\Program Files\Java\jdk-13.0.2\bin;")
